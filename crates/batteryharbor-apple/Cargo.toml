@@ -1,0 +1,12 @@
+[package]
+name = "batteryharbor-apple"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Experimental probe for Apple's BLE battery advertisements"
+
+[dependencies]
+batteryharbor-ble = { path = "../batteryharbor-ble" }
+serde_json = { workspace = true }

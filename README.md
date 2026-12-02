@@ -48,6 +48,10 @@ batteryharbor notify test        # 确认桌面会显示低电量提醒
 batteryharbor doctor             # 权限、BlueZ、通知、udev 诊断
 ```
 
+AirPods / Beats 是**实验性**的：macOS 靠 `system_profiler` 解析 Apple 私有广播，Linux 没有
+等价物，所以 `batteryharbor apple probe` 只打印 BlueZ 看到的原始广播字节（`--json` 可保存为
+夹具），不解析电量，也不把这些设备写成有读数。
+
 低电量提醒由 `batteryharbord` 负责，不依赖 GUI：
 
 ```bash

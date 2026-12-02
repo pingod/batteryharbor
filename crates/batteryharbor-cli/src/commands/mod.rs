@@ -1,5 +1,6 @@
 //! One module per subcommand family; `main` only parses arguments and maps errors to exit codes.
 
+pub mod apple;
 pub mod ble;
 pub mod config;
 pub mod display;

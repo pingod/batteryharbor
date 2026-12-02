@@ -51,6 +51,11 @@ batteryharbor notify test        # prove the desktop will show a reminder
 batteryharbor doctor             # permissions, BlueZ, notifications, udev
 ```
 
+AirPods / Beats are **experimental**: macOS decoded Apple's private advertisements through
+`system_profiler`, Linux has no equivalent, so `batteryharbor apple probe` prints only the raw
+advertisement bytes BlueZ holds (`--json` saves a fixture). It does not decode a level, and
+these devices are never shown as having one.
+
 Low-battery reminders come from `batteryharbord`, which needs no GUI:
 
 ```bash

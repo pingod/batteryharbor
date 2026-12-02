@@ -9,6 +9,7 @@ members = [
     "crates/batteryharbor-notify",
     "crates/batteryharbor-status",
     "crates/batteryharbor-daemon",
+    "crates/batteryharbor-apple",
     "crates/batteryharbor-cli",
 ]
 default-members = [
@@ -20,6 +21,7 @@ default-members = [
     "crates/batteryharbor-notify",
     "crates/batteryharbor-status",
     "crates/batteryharbor-daemon",
+    "crates/batteryharbor-apple",
     "crates/batteryharbor-cli",
 ]
 

@@ -56,6 +56,11 @@ enum Command {
         #[command(subcommand)]
         command: DisplayCommand,
     },
+    /// Apple 设备广播探针（实验性，只采集原始字节）
+    Apple {
+        #[command(subcommand)]
+        command: AppleCommand,
+    },
     /// 读取指定接收器的电量
     Read(ReadArgs),
     /// 持续输出读数变化
@@ -179,6 +184,15 @@ enum DisplayCommand {
         /// 音量百分比 0–100
         #[arg(long)]
         volume: Option<u8>,
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum AppleCommand {
+    /// 打印 BlueZ 看到的 Apple 广播原始字节
+    Probe {
         #[arg(long)]
         json: bool,
     },
@@ -367,6 +381,9 @@ fn run(cli: Cli) -> CliResult {
                 slot,
                 json: _,
             } => support_export(&path, &vidpid, slot),
+        },
+        Command::Apple { command } => match command {
+            AppleCommand::Probe { json } => commands::apple::probe(json),
         },
         Command::Notify { command } => match command {
             NotifyCommand::Test { json } => commands::notify::test(json),

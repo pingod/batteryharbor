@@ -248,6 +248,7 @@ mod tests {
             connected,
             percentage: None,
             source: Some(Source::Gatt),
+            manufacturer_data: BTreeMap::new(),
         }
     }
 
@@ -382,6 +383,7 @@ mod tests {
                 connected: true,
                 percentage: None,
                 source: None,
+                manufacturer_data: BTreeMap::new(),
             },
         ];
         let rows = rows(&cache, &devices, &Default::default(), 1000.0);
@@ -403,6 +405,7 @@ mod tests {
                 connected: false,
                 percentage: None,
                 source: None,
+                manufacturer_data: BTreeMap::new(),
             },
         ];
         let listed = rows(&cache, &devices, &Default::default(), 2000.0);

@@ -161,3 +161,50 @@ fn devices_are_sorted_by_name() {
     assert_eq!(snapshot.devices[0].name.as_deref(), Some("Alpha"));
     assert_eq!(snapshot.devices[1].name.as_deref(), Some("Zebra"));
 }
+
+/// BlueZ reports advertisement data as `a{qv}`. A missing key is the normal case for a bonded
+/// device out of range, so absence must read as "no data", never as an error.
+#[test]
+fn manufacturer_data_is_read_when_bluez_has_it() {
+    let mut interfaces = device("AA:BB:CC:DD:EE:FF", Some("Buds"), false, None);
+    let mut properties = interfaces
+        .get("org.bluez.Device1")
+        .cloned()
+        .unwrap_or_default();
+    properties.insert(
+        "ManufacturerData".to_string(),
+        value(std::collections::HashMap::from([(
+            76u16,
+            vec![0x07u8, 0x19, 0x01],
+        )])),
+    );
+    interfaces.insert("org.bluez.Device1".to_string(), properties);
+    let devices = [
+        (
+            "/org/bluez/hci0",
+            BTreeMap::from([("org.bluez.Adapter1".to_string(), adapter(true))]),
+        ),
+        ("/org/bluez/hci0/dev_AA", interfaces),
+    ];
+    let snapshot = snapshot(&devices);
+    assert_eq!(
+        snapshot.devices[0].manufacturer_data.get(&76),
+        Some(&vec![0x07, 0x19, 0x01])
+    );
+}
+
+#[test]
+fn a_device_without_manufacturer_data_is_not_an_error() {
+    let devices = [
+        (
+            "/org/bluez/hci0",
+            BTreeMap::from([("org.bluez.Adapter1".to_string(), adapter(true))]),
+        ),
+        (
+            "/org/bluez/hci0/dev_AA",
+            device("AA:BB:CC:DD:EE:FF", Some("Keyboard"), true, Some(72)),
+        ),
+    ];
+    let snapshot = snapshot(&devices);
+    assert!(snapshot.devices[0].manufacturer_data.is_empty());
+}

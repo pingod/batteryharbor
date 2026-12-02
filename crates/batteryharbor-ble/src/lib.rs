@@ -65,6 +65,10 @@ pub struct Battery {
     pub percentage: Option<u8>,
     /// `Battery1` also exposes these on newer BlueZ; absent on older versions.
     pub source: Option<Source>,
+    /// `ManufacturerData` as BlueZ has it: company id → bytes. Advertisement data is only
+    /// populated while the device is in range, so this is empty for most bonded devices and
+    /// must never be treated as an error.
+    pub manufacturer_data: BTreeMap<u16, Vec<u8>>,
 }
 
 impl Battery {
@@ -161,6 +165,7 @@ pub fn build_snapshot(objects: &ManagedObjects) -> Snapshot {
             connected: property_bool(properties, "Connected").unwrap_or(false),
             percentage,
             source: percentage.map(|_| Source::Battery1),
+            manufacturer_data: property_manufacturer_data(properties),
         });
     }
     devices.sort_by(|a, b| {
@@ -196,6 +201,30 @@ fn property_bool(properties: &BTreeMap<String, OwnedValue>, key: &str) -> Option
 
 fn property_u8(properties: &BTreeMap<String, OwnedValue>, key: &str) -> Option<u8> {
     properties.get(key)?.downcast_ref::<u8>().ok()
+}
+
+/// `ManufacturerData` is `a{qv}`. Missing is the normal case: BlueZ keeps advertisement data
+/// only while a device has been seen recently.
+fn property_manufacturer_data(properties: &BTreeMap<String, OwnedValue>) -> BTreeMap<u16, Vec<u8>> {
+    let Some(value) = properties.get("ManufacturerData") else {
+        return BTreeMap::new();
+    };
+    let Ok(inner) = value.downcast_ref::<zbus::zvariant::Value<'_>>() else {
+        return BTreeMap::new();
+    };
+    let Ok(dict) = inner.downcast_ref::<zbus::zvariant::Dict<'_, '_>>() else {
+        return BTreeMap::new();
+    };
+    dict.iter()
+        .filter_map(|(key, value)| {
+            let company = key.downcast_ref::<u16>().ok()?;
+            let array = value.downcast_ref::<zbus::zvariant::Array<'_>>().ok()?;
+            let bytes = (0..array.len())
+                .map_while(|index| array.get::<u8>(index).ok().flatten())
+                .collect::<Vec<u8>>();
+            Some((company, bytes))
+        })
+        .collect()
 }
 
 /// Reads the GATT Battery Service for one connected device. `Ok(None)` means the link is up
