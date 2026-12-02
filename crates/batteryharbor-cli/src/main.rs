@@ -46,6 +46,16 @@ enum Command {
         #[command(subcommand)]
         command: HidCommand,
     },
+    /// 蓝牙外设（BlueZ）
+    Ble {
+        #[command(subcommand)]
+        command: BleCommand,
+    },
+    /// 外接显示器（DDC/CI）
+    Display {
+        #[command(subcommand)]
+        command: DisplayCommand,
+    },
     /// 读取指定接收器的电量
     Read(ReadArgs),
     /// 持续输出读数变化
@@ -56,6 +66,11 @@ enum Command {
     Support {
         #[command(subcommand)]
         command: SupportCommand,
+    },
+    /// 桌面通知（低电量提醒的送达测试）
+    Notify {
+        #[command(subcommand)]
+        command: NotifyCommand,
     },
     /// 权限与依赖诊断
     Doctor(JsonFlag),
@@ -118,6 +133,61 @@ enum HidCommand {
         /// 附带报告描述符（可能很长，勿贴进公开 issue）
         #[arg(long)]
         descriptors: bool,
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum BleCommand {
+    /// 列出 BlueZ 已知设备及其电量
+    Scan {
+        /// 把本次读到的电量写入状态文件（默认只读，不改变任何状态）
+        #[arg(long)]
+        refresh: bool,
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum DisplayCommand {
+    /// 列出外接显示器、亮度与音量
+    List {
+        /// 附带 sysfs 连接器与 EDID 原始信息
+        #[arg(long)]
+        debug: bool,
+        #[arg(long)]
+        json: bool,
+    },
+    /// 读取一条 i2c 总线上的亮度与音量
+    Read {
+        /// i2c 总线号（例如 `/dev/i2c-3` 的 3）
+        #[arg(long)]
+        bus: u32,
+        #[arg(long)]
+        json: bool,
+    },
+    /// 设置亮度或音量，并以显示器回读确认
+    Set {
+        /// i2c 总线号
+        #[arg(long)]
+        bus: u32,
+        /// 亮度百分比 0–100
+        #[arg(long)]
+        brightness: Option<u8>,
+        /// 音量百分比 0–100
+        #[arg(long)]
+        volume: Option<u8>,
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum NotifyCommand {
+    /// 发送一条测试通知
+    Test {
         #[arg(long)]
         json: bool,
     },
@@ -259,6 +329,26 @@ fn run(cli: Cli) -> CliResult {
         Command::Hid { command } => match command {
             HidCommand::List { descriptors, json } => commands::hid::list(json, descriptors),
         },
+        Command::Ble { command } => match command {
+            BleCommand::Scan { refresh, json } => commands::ble::scan(json, refresh),
+        },
+        Command::Display { command } => match command {
+            DisplayCommand::List { debug, json } => commands::display::list(json, debug),
+            DisplayCommand::Read { bus, json } => commands::display::read(bus, json),
+            DisplayCommand::Set {
+                bus,
+                brightness,
+                volume,
+                json,
+            } => {
+                if brightness.is_some_and(|value| value > 100)
+                    || volume.is_some_and(|value| value > 100)
+                {
+                    return Err(CliError::usage("百分比必须在 0–100 之间。"));
+                }
+                commands::display::set(bus, brightness, volume, json)
+            }
+        },
         Command::Read(args) => {
             commands::read::read(args.vidpid.as_deref(), args.slot, args.json, args.timeout)
         }
@@ -277,6 +367,9 @@ fn run(cli: Cli) -> CliResult {
                 slot,
                 json: _,
             } => support_export(&path, &vidpid, slot),
+        },
+        Command::Notify { command } => match command {
+            NotifyCommand::Test { json } => commands::notify::test(json),
         },
         Command::Doctor(args) => commands::doctor::run(args.json),
         Command::Config { command } => match command {

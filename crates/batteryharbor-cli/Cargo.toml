@@ -15,6 +15,10 @@ path = "src/main.rs"
 batteryharbor-core = { path = "../batteryharbor-core" }
 batteryharbor-engine = { path = "../batteryharbor-engine" }
 batteryharbor-hid = { path = "../batteryharbor-hid" }
+batteryharbor-display = { path = "../batteryharbor-display" }
+batteryharbor-ble = { path = "../batteryharbor-ble" }
+batteryharbor-notify = { path = "../batteryharbor-notify" }
+batteryharbor-status = { path = "../batteryharbor-status" }
 clap = { version = "4", features = ["derive"] }
 serde_json = { workspace = true }
 libc = { workspace = true }

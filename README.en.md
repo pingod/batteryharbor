@@ -12,9 +12,9 @@
 </p>
 
 > **Port in progress.** This repository is being migrated from the upstream native macOS app
-> (Swift + SwiftUI) to a Linux app (Rust + GTK4). The current milestone is the **headless
-> core and CLI**; the tray GUI and packaging come later. The upstream macOS sources are kept
-> in [`macos/`](macos/) as a porting reference.
+> (Swift + SwiftUI) to a Linux app (Rust + GTK4). The current milestones are the **headless
+> core, CLI and reminder daemon**; the tray GUI and packaging come later. The upstream macOS
+> sources are kept in [`macos/`](macos/) as a porting reference.
 
 Three hard rules, unchanged from upstream:
 
@@ -35,10 +35,32 @@ hardware backends for hidraw / BlueZ / i2c-dev.
 | Phase | Scope | State |
 |---|---|---|
 | M0 | Repository re-init, Cargo workspace, device-table generator retargeted to Rust | done |
-| M1 | Core protocols, HID (hidraw), scan engine, CLI | in progress |
-| M2 | BLE (BlueZ), displays (DDC/CI), notifications, daemon | planned |
+| M1 | Core protocols, HID (hidraw), scan engine, CLI | done |
+| M2 | BLE (BlueZ), displays (DDC/CI), notifications, daemon | in progress |
 | M3 | GTK4 + libadwaita tray and window | planned |
 | M4 | AppImage + AUR packaging | planned |
+
+## Usage
+
+```bash
+batteryharbor devices            # receiver and slot levels
+batteryharbor ble scan           # BlueZ devices and their levels
+batteryharbor display list       # external display brightness and volume
+batteryharbor display set --bus 3 --brightness 60
+batteryharbor notify test        # prove the desktop will show a reminder
+batteryharbor doctor             # permissions, BlueZ, notifications, udev
+```
+
+Low-battery reminders come from `batteryharbord`, which needs no GUI:
+
+```bash
+batteryharbord --once            # what it would notify about now; sends nothing, writes nothing
+batteryharbord -v                # run in the foreground and log each pass
+```
+
+`packaging/systemd/batteryharbord.service` is the user unit (started and stopped with
+`graphical-session.target`); desktops without a systemd user manager use
+`packaging/autostart/batteryharbord.desktop`.
 
 ## Build
 

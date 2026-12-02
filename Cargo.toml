@@ -4,12 +4,22 @@ members = [
     "crates/batteryharbor-core",
     "crates/batteryharbor-engine",
     "crates/batteryharbor-hid",
+    "crates/batteryharbor-display",
+    "crates/batteryharbor-ble",
+    "crates/batteryharbor-notify",
+    "crates/batteryharbor-status",
+    "crates/batteryharbor-daemon",
     "crates/batteryharbor-cli",
 ]
 default-members = [
     "crates/batteryharbor-core",
     "crates/batteryharbor-engine",
     "crates/batteryharbor-hid",
+    "crates/batteryharbor-display",
+    "crates/batteryharbor-ble",
+    "crates/batteryharbor-notify",
+    "crates/batteryharbor-status",
+    "crates/batteryharbor-daemon",
     "crates/batteryharbor-cli",
 ]
 

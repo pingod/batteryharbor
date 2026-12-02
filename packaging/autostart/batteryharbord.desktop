@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BatteryHarbor Reminders
+Comment=Low-battery reminders for wireless peripherals
+Exec=batteryharbord
+Icon=batteryharbor
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

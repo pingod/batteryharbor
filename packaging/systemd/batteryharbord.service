@@ -1,0 +1,39 @@
+# BatteryHarbor low-battery reminders, one per logged-in user.
+#
+# Install as a *user* unit — the daemon needs the session bus for notifications and the
+# user's own hidraw access, neither of which a system unit has:
+#
+#   mkdir -p ~/.config/systemd/user
+#   cp batteryharbord.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now batteryharbord
+#
+# Tied to graphical-session.target so it starts with the desktop and stops with it. On a
+# compositor that does not pull that target in (some bare Wayland setups), use the XDG
+# autostart entry instead: packaging/autostart/batteryharbord.desktop.
+
+[Unit]
+Description=BatteryHarbor low-battery reminder daemon
+Documentation=https://github.com/pingod/batteryharbor
+PartOf=graphical-session.target
+After=graphical-session.target bluetooth.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/batteryharbord
+# A transient BlueZ or monitor failure must not end the session; the daemon already retries
+# inside itself, so this is only for a crash.
+Restart=on-failure
+RestartSec=10
+# Nothing is written outside the user's state directory. Device access stays governed by the
+# udev rule (uaccess), which is also what `batteryharbor doctor` checks.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%S/batteryharbor
+# The optional `ddcutil` fallback keeps a small state file under the cache directory.
+ReadWritePaths=%C/ddcutil
+
+[Install]
+WantedBy=graphical-session.target

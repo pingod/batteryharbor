@@ -50,7 +50,9 @@ pub struct Check {
 }
 
 impl Check {
-    fn ok(id: &'static str, detail: impl Into<String>) -> Self {
+    /// A check that passed. Public so the CLI can add session-level checks (BlueZ, the
+    /// notification daemon) without the report losing its shape.
+    pub fn ok(id: &'static str, detail: impl Into<String>) -> Self {
         Self {
             id,
             status: CheckStatus::Ok,
@@ -59,7 +61,12 @@ impl Check {
         }
     }
 
-    fn with_status(id: &'static str, status: CheckStatus, detail: impl Into<String>) -> Self {
+    /// A check that found something worth knowing. Also public, for the same reason.
+    pub fn warn(id: &'static str, detail: impl Into<String>) -> Self {
+        Self::with_status(id, CheckStatus::Warn, detail)
+    }
+
+    pub fn with_status(id: &'static str, status: CheckStatus, detail: impl Into<String>) -> Self {
         Self {
             id,
             status,
@@ -68,7 +75,7 @@ impl Check {
         }
     }
 
-    fn with_remedy(mut self, remedy: impl Into<String>) -> Self {
+    pub fn with_remedy(mut self, remedy: impl Into<String>) -> Self {
         self.remedy = Some(remedy.into());
         self
     }

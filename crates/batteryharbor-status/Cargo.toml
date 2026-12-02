@@ -1,0 +1,17 @@
+[package]
+name = "batteryharbor-status"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "One report over every battery source, for the CLI and the daemon"
+
+[dependencies]
+batteryharbor-core = { path = "../batteryharbor-core" }
+batteryharbor-engine = { path = "../batteryharbor-engine" }
+batteryharbor-hid = { path = "../batteryharbor-hid" }
+batteryharbor-ble = { path = "../batteryharbor-ble" }
+batteryharbor-display = { path = "../batteryharbor-display" }
+serde_json = { workspace = true }
+libc = { workspace = true }

@@ -12,8 +12,8 @@ Linux 上的 2.4G 与蓝牙外设电量工具。</p>
 </p>
 
 > **移植进行中。** 本仓库正从上游的 macOS 原生应用（Swift + SwiftUI）迁移为 Linux 版
-> （Rust + GTK4）。当前里程碑只包含**无界面核心与 CLI**；托盘 GUI 与打包在后续阶段。
-> 上游的 macOS 源码保留在 [`macos/`](macos/) 作为移植对照。
+> （Rust + GTK4）。当前里程碑包含**无界面核心、CLI 与提醒守护进程**；托盘 GUI 与打包在
+> 后续阶段。上游的 macOS 源码保留在 [`macos/`](macos/) 作为移植对照。
 
 三条硬约束，与上游一致：
 
@@ -32,10 +32,31 @@ DDC/CI 外接显示器。Linux 版用 Rust 重写核心逻辑，硬件后端换�
 | 阶段 | 内容 | 状态 |
 |---|---|---|
 | M0 | 仓库重初始化、Cargo workspace、设备表生成器迁移到 Rust | 完成 |
-| M1 | 核心协议、HID（hidraw）、扫描引擎、CLI | 进行中 |
-| M2 | BLE（BlueZ）、显示器（DDC/CI）、通知、守护进程 | 计划中 |
+| M1 | 核心协议、HID（hidraw）、扫描引擎、CLI | 完成 |
+| M2 | BLE（BlueZ）、显示器（DDC/CI）、通知、守护进程 | 进行中 |
 | M3 | GTK4 + libadwaita 托盘与窗口 | 计划中 |
 | M4 | AppImage + AUR 打包 | 计划中 |
+
+## 用法
+
+```bash
+batteryharbor devices            # 接收器与槽位电量
+batteryharbor ble scan           # BlueZ 已知设备及其电量
+batteryharbor display list       # 外接显示器的亮度与音量
+batteryharbor display set --bus 3 --brightness 60
+batteryharbor notify test        # 确认桌面会显示低电量提醒
+batteryharbor doctor             # 权限、BlueZ、通知、udev 诊断
+```
+
+低电量提醒由 `batteryharbord` 负责，不依赖 GUI：
+
+```bash
+batteryharbord --once            # 看现在会不会提醒，不发送、不写状态
+batteryharbord -v                # 常驻运行并打印每次轮询
+```
+
+`packaging/systemd/batteryharbord.service` 是用户级 unit（随 `graphical-session.target`
+启停）；没有 systemd 用户管理器的桌面用 `packaging/autostart/batteryharbord.desktop`。
 
 ## 构建
 

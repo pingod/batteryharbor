@@ -1,38 +1,17 @@
 //! `batteryharbor devices`, `read`, `watch` and `dump`: the live engine, one pass at a time.
 
-use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use batteryharbor_engine::{BatteryEngine, InputAccess, WirelessRow};
+use batteryharbor_engine::{InputAccess, WirelessRow};
 use serde_json::json;
 
 use crate::error::{CliError, CliResult, ExitCode};
 use crate::live;
 use crate::output::{VERSION, os_description, print_json, print_rows, row_json, row_line};
 
-/// Runs passes until rows are stable or `seconds` elapse. The first pass enumerates and starts
-/// the queries; a receiver usually answers within a second, but a sleeping peripheral takes
-/// the full budget and still honestly reports "no reading".
-pub fn run_passes(engine: &Arc<BatteryEngine>, seconds: f64) -> Vec<WirelessRow> {
-    let deadline = Instant::now() + Duration::from_secs_f64(seconds.max(0.0));
-    let mut rows = {
-        engine.poll_once();
-        engine.snapshot()
-    };
-    while Instant::now() < deadline {
-        if rows.iter().any(|row| row.sample.is_some()) {
-            break;
-        }
-        std::thread::sleep(Duration::from_millis(200));
-        engine.poll_once();
-        let next = engine.snapshot();
-        if next == rows && !rows.is_empty() {
-            break;
-        }
-        rows = next;
-    }
-    rows
-}
+/// Runs passes until rows are stable or `seconds` elapse. The loop lives in
+/// `batteryharbor-status` so `dump` and the daemon's one-shot use the exact same rule.
+pub use batteryharbor_status::run_passes;
 
 pub fn devices(as_json: bool, seconds: f64) -> CliResult {
     let engine = live::engine()?;
@@ -173,18 +152,26 @@ pub fn watch(as_json: bool, seconds: Option<f64>) -> CliResult {
     }
 }
 
-/// The macOS `--dump` shape: a snapshot after a fixed run. Display and Bluetooth sections
-/// exist and are empty until those backends land, so a script's parser does not change later.
+/// The macOS `--dump` shape: a snapshot of every subsystem after a fixed run. Each section is
+/// best effort: BlueZ not running or an unreadable i2c bus is reported in that section's own
+/// error field rather than failing the whole dump, because a support report is most useful
+/// exactly when something is broken.
 pub fn dump(seconds: f64) -> CliResult {
     let engine = live::engine()?;
     let rows = run_passes(&engine, seconds);
+    let displays = crate::commands::display::rows();
+    let (bluetooth, bluetooth_error) = match crate::commands::ble::all_rows() {
+        Ok(rows) => (rows, None),
+        Err(error) => (Vec::new(), Some(error.message)),
+    };
     print_json(&json!({
         "version": VERSION,
         "os": os_description(),
         "hidAccess": access_str(engine.hid_access()),
         "wireless": rows.iter().map(row_json).collect::<Vec<_>>(),
-        "displays": [],
-        "bluetooth": [],
+        "displays": displays.iter().map(crate::commands::display::row_json).collect::<Vec<_>>(),
+        "bluetooth": bluetooth.iter().map(crate::commands::ble::row_json).collect::<Vec<_>>(),
+        "bluetoothError": bluetooth_error,
     }))
 }
 

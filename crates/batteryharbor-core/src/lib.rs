@@ -7,6 +7,7 @@
 
 pub mod budget;
 pub mod channel;
+pub mod ddc;
 pub mod deletion;
 pub mod discharge;
 pub mod hid;

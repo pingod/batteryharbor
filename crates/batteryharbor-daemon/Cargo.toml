@@ -1,0 +1,23 @@
+[package]
+name = "batteryharbor-daemon"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "`batteryharbord`: low-battery reminders while no window is open"
+
+[[bin]]
+name = "batteryharbord"
+path = "src/main.rs"
+
+[dependencies]
+batteryharbor-core = { path = "../batteryharbor-core" }
+batteryharbor-engine = { path = "../batteryharbor-engine" }
+batteryharbor-status = { path = "../batteryharbor-status" }
+batteryharbor-ble = { path = "../batteryharbor-ble" }
+batteryharbor-display = { path = "../batteryharbor-display" }
+batteryharbor-notify = { path = "../batteryharbor-notify" }
+clap = { version = "4", features = ["derive"] }
+serde_json = { workspace = true }
+libc = { workspace = true }

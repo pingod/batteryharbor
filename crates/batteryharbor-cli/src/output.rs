@@ -1,8 +1,7 @@
 //! JSON and table rendering shared by the subcommands.
 
-use batteryharbor_core::reading::ChargeState;
 use batteryharbor_engine::WirelessRow;
-use serde_json::{Map, Value};
+use serde_json::Value;
 
 use crate::error::{CliError, CliResult};
 
@@ -16,52 +15,10 @@ pub fn print_json(value: &Value) -> CliResult {
 }
 
 /// One row in the same shape every command uses, so a script reads `devices`, `watch` and
-/// `dump` with one parser.
+/// `dump` with one parser. Defined in `batteryharbor-status` so the daemon and the GUI write
+/// exactly the same fields.
 pub fn row_json(row: &WirelessRow) -> Value {
-    let mut map = Map::new();
-    map.insert("name".into(), row.name.clone().into());
-    map.insert("identity".into(), row.id.clone().into());
-    map.insert("physical".into(), row.physical.clone().into());
-    map.insert("slot".into(), row.slot.into());
-    map.insert("category".into(), row.category.clone().into());
-    map.insert("status".into(), row.status.clone().into());
-    map.insert("connected".into(), row.connected.into());
-    map.insert("fresh".into(), row.fresh.into());
-    map.insert("mapped".into(), row.mapped.into());
-    map.insert("published".into(), row.published.into());
-    map.insert("selectable".into(), row.selectable.into());
-    map.insert("peripheralLink".into(), row.peripheral_link.as_str().into());
-    map.insert(
-        "availability".into(),
-        row.reading_availability.as_str().into(),
-    );
-    if let Some(issue) = row.read_issue {
-        map.insert("issue".into(), issue.as_str().into());
-    }
-    if let Some(since) = row.sampled_since {
-        map.insert("sampledSince".into(), since.into());
-    }
-    if let Some(sample) = &row.sample {
-        map.insert(
-            "percent".into(),
-            sample.percent.map_or(Value::Null, Value::from),
-        );
-        if let Some(charging) = sample.charging {
-            map.insert("charging".into(), charging.into());
-        }
-        if let Some(full) = sample.full {
-            map.insert("full".into(), full.into());
-        }
-        map.insert(
-            "charge".into(),
-            ChargeState::new(sample.charging, sample.full)
-                .label()
-                .map_or(Value::Null, Value::from),
-        );
-        map.insert("approximate".into(), sample.approximate.into());
-        map.insert("updated".into(), sample.updated.into());
-    }
-    Value::Object(map)
+    batteryharbor_status::json::wireless_row(row)
 }
 
 pub fn percent_label(row: &WirelessRow) -> String {

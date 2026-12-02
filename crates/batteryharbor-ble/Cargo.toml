@@ -1,0 +1,17 @@
+[package]
+name = "batteryharbor-ble"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "BlueZ D-Bus battery access for BatteryHarbor"
+
+[dependencies]
+batteryharbor-core = { path = "../batteryharbor-core" }
+serde_json = { workspace = true }
+# The async-io runtime is zbus's default and stays on: `blocking-api` alone does not pull the
+# socket executor in. There is no tokio in this workspace, by design.
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+
+[dev-dependencies]
