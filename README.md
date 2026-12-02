@@ -12,8 +12,8 @@ Linux 上的 2.4G 与蓝牙外设电量工具。</p>
 </p>
 
 > **移植进行中。** 本仓库正从上游的 macOS 原生应用（Swift + SwiftUI）迁移为 Linux 版
-> （Rust + GTK4）。当前里程碑包含**无界面核心、CLI 与提醒守护进程**；托盘 GUI 与打包在
-> 后续阶段。上游的 macOS 源码保留在 [`macos/`](macos/) 作为移植对照。
+> （Rust + GTK4）。核心、CLI、提醒守护进程与 GTK4 窗口/托盘已经可用；AppImage 与 AUR
+> 打包是下一步。上游的 macOS 源码保留在 [`macos/`](macos/) 作为移植对照。
 
 三条硬约束，与上游一致：
 
@@ -33,8 +33,8 @@ DDC/CI 外接显示器。Linux 版用 Rust 重写核心逻辑，硬件后端换�
 |---|---|---|
 | M0 | 仓库重初始化、Cargo workspace、设备表生成器迁移到 Rust | 完成 |
 | M1 | 核心协议、HID（hidraw）、扫描引擎、CLI | 完成 |
-| M2 | BLE（BlueZ）、显示器（DDC/CI）、通知、守护进程 | 进行中 |
-| M3 | GTK4 + libadwaita 托盘与窗口 | 计划中 |
+| M2 | BLE（BlueZ）、显示器（DDC/CI）、通知、守护进程 | 完成 |
+| M3 | GTK4 + libadwaita 托盘与窗口 | 完成 |
 | M4 | AppImage + AUR 打包 | 计划中 |
 
 ## 用法
@@ -51,6 +51,22 @@ batteryharbor doctor             # 权限、BlueZ、通知、udev 诊断
 AirPods / Beats 是**实验性**的：macOS 靠 `system_profiler` 解析 Apple 私有广播，Linux 没有
 等价物，所以 `batteryharbor apple probe` 只打印 BlueZ 看到的原始广播字节（`--json` 可保存为
 夹具），不解析电量，也不把这些设备写成有读数。
+
+## 图形界面
+
+`batteryharbor-gui` 是窗口与托盘：
+
+```bash
+batteryharbor-gui                       # 打开窗口，同时挂一个 StatusNotifierItem 托盘
+batteryharbor-gui --screenshot out.png  # 渲染一张 PNG 后退出，用于检查布局
+```
+
+窗口顶部是最低电量卡片（电量环、设备名、设备数），下面按 2.4 GHz 接收器、蓝牙、外接显示器
+分区。设备行的进度条按电量着色，读不到就留空并写「尚无读数」，不画成 0%。显示器行展开后可
+调亮度与音量，滑块 400 ms 合并后写入，并等待显示器回读确认。
+
+关闭窗口只是隐藏，托盘仍在；没有托盘宿主时关闭窗口即退出。GNOME 需要安装 AppIndicator
+扩展才能看到托盘图标。界面只用系统配色与字体，深色/浅色主题跟随桌面。
 
 低电量提醒由 `batteryharbord` 负责，不依赖 GUI：
 

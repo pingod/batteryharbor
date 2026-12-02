@@ -1,0 +1,28 @@
+[package]
+name = "batteryharbor-gui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "The BatteryHarbor desktop window and tray"
+
+[[bin]]
+name = "batteryharbor-gui"
+path = "src/main.rs"
+
+[dependencies]
+batteryharbor-core = { path = "../batteryharbor-core" }
+batteryharbor-engine = { path = "../batteryharbor-engine" }
+batteryharbor-status = { path = "../batteryharbor-status" }
+batteryharbor-notify = { path = "../batteryharbor-notify" }
+batteryharbor-ble = { path = "../batteryharbor-ble" }
+batteryharbor-display = { path = "../batteryharbor-display" }
+gtk = { version = "0.11", package = "gtk4" }
+glib = "0.22"
+libadwaita = { version = "0.9", features = ["v1_5"] }
+# `async-io` instead of the default `tokio` runtime: the rest of the workspace is thread +
+# blocking based, and ksni's own worker thread is all the tray needs.
+ksni = { version = "0.3", default-features = false, features = ["blocking", "async-io"] }
+serde_json = { workspace = true }
+libc = { workspace = true }

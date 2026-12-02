@@ -12,9 +12,9 @@
 </p>
 
 > **Port in progress.** This repository is being migrated from the upstream native macOS app
-> (Swift + SwiftUI) to a Linux app (Rust + GTK4). The current milestones are the **headless
-> core, CLI and reminder daemon**; the tray GUI and packaging come later. The upstream macOS
-> sources are kept in [`macos/`](macos/) as a porting reference.
+> (Swift + SwiftUI) to a Linux app (Rust + GTK4). The core, CLI, reminder daemon and the GTK4
+> window/tray are usable; AppImage and AUR packaging come next. The upstream macOS sources are
+> kept in [`macos/`](macos/) as a porting reference.
 
 Three hard rules, unchanged from upstream:
 
@@ -36,8 +36,8 @@ hardware backends for hidraw / BlueZ / i2c-dev.
 |---|---|---|
 | M0 | Repository re-init, Cargo workspace, device-table generator retargeted to Rust | done |
 | M1 | Core protocols, HID (hidraw), scan engine, CLI | done |
-| M2 | BLE (BlueZ), displays (DDC/CI), notifications, daemon | in progress |
-| M3 | GTK4 + libadwaita tray and window | planned |
+| M2 | BLE (BlueZ), displays (DDC/CI), notifications, daemon | done |
+| M3 | GTK4 + libadwaita tray and window | done |
 | M4 | AppImage + AUR packaging | planned |
 
 ## Usage
@@ -55,6 +55,25 @@ AirPods / Beats are **experimental**: macOS decoded Apple's private advertisemen
 `system_profiler`, Linux has no equivalent, so `batteryharbor apple probe` prints only the raw
 advertisement bytes BlueZ holds (`--json` saves a fixture). It does not decode a level, and
 these devices are never shown as having one.
+
+## GUI
+
+`batteryharbor-gui` is the window and tray:
+
+```bash
+batteryharbor-gui                       # open the window, with a StatusNotifierItem tray
+batteryharbor-gui --screenshot out.png  # render a PNG and exit, for inspecting the layout
+```
+
+The window leads with the lowest reading — a drawn gauge, the device name and the device count —
+then lists 2.4 GHz receivers, Bluetooth devices and external displays in sections. A device row's
+bar is coloured by level; a device with no reading gets an empty track and the words "no reading
+yet", never a bar at zero. Display rows expand into brightness and volume sliders: writes are
+merged over 400 ms and confirmed by reading the monitor back.
+
+Closing the window only hides it while the tray is present; without a tray host, closing quits.
+GNOME needs the AppIndicator extension to show the tray icon. The window uses the system colours
+and font and follows the desktop's light/dark preference.
 
 Low-battery reminders come from `batteryharbord`, which needs no GUI:
 

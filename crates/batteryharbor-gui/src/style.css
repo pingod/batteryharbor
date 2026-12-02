@@ -1,0 +1,148 @@
+/* BatteryHarbor's stylesheet.
+ *
+ * One small layer on top of libadwaita. Colours that describe the system (foreground, accent,
+ * card) are named libadwaita colours so the window follows the desktop; the hero card is the
+ * one place with a fixed brand palette, because it is the app's identity rather than a system
+ * control. Level colours are fixed on purpose: a battery at 15 % must read as a warning under
+ * every theme. */
+
+@define-color bh_ok #2ec27e;
+@define-color bh_low #e5a50a;
+@define-color bh_critical #e01b24;
+
+/* ---- hero card ---- */
+
+.bh-hero {
+  padding: 20px;
+  border-radius: 18px;
+  background-image: linear-gradient(135deg, #17324d 0%, #0b1b2b 62%, #071320 100%);
+  color: #f2e8d5;
+}
+
+.bh-hero-caption {
+  font-size: 11px;
+  font-weight: 700;
+  color: alpha(#f2e8d5, 0.58);
+}
+
+.bh-hero-count {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: alpha(#f2e8d5, 0.12);
+  color: alpha(#f2e8d5, 0.80);
+}
+
+.bh-hero-value {
+  font-size: 21px;
+  font-weight: 800;
+  color: #f2e8d5;
+}
+
+.bh-hero-device {
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.bh-hero-state {
+  font-size: 12px;
+  color: alpha(#f2e8d5, 0.62);
+}
+
+/* ---- section header ---- */
+
+.bh-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: alpha(@window_fg_color, 0.55);
+}
+
+.bh-section-count {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: alpha(@window_fg_color, 0.08);
+  color: alpha(@window_fg_color, 0.55);
+}
+
+/* ---- device rows ---- */
+
+.bh-icon-frame {
+  padding: 10px;
+  border-radius: 12px;
+  background-color: alpha(@accent_bg_color, 0.12);
+  color: @accent_bg_color;
+}
+
+.bh-device-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bh-device-value {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bh-device-meta,
+.bh-device-state {
+  font-size: 11px;
+  color: alpha(@window_fg_color, 0.55);
+}
+
+.bh-device-bar {
+  min-height: 4px;
+  margin-top: 1px;
+  margin-bottom: 1px;
+}
+
+.bh-device-bar trough {
+  min-height: 4px;
+  border-radius: 2px;
+  border: none;
+  background-color: alpha(@window_fg_color, 0.10);
+  box-shadow: none;
+}
+
+.bh-device-bar progress {
+  min-height: 4px;
+  border-radius: 2px;
+  background-color: @accent_bg_color;
+}
+
+.bh-device-bar.bh-ok progress {
+  background-color: @bh_ok;
+}
+
+.bh-device-bar.bh-low progress {
+  background-color: @bh_low;
+}
+
+.bh-device-bar.bh-critical progress {
+  background-color: @bh_critical;
+}
+
+.bh-device-bar.bh-unknown trough {
+  background-color: transparent;
+}
+
+.bh-device-bar.bh-unknown progress {
+  background-color: transparent;
+}
+
+/* ---- empty state ---- */
+
+.bh-empty {
+  padding: 18px;
+  border-radius: 14px;
+  background-color: alpha(@window_fg_color, 0.04);
+  border: 1px solid alpha(@window_fg_color, 0.08);
+}
+
+.bh-empty-text {
+  font-size: 12px;
+  color: alpha(@window_fg_color, 0.60);
+}
