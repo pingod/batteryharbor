@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=BatteryHarbor
+GenericName=Battery Monitor
+Comment=Peripheral and display battery levels
+Exec=batteryharbor-gui
+Icon=io.github.pingod.BatteryHarbor
+Terminal=false
+Categories=Utility;
+Keywords=battery;bluetooth;wireless;mouse;keyboard;display;
+StartupNotify=true
+StartupWMClass=io.github.pingod.BatteryHarbor

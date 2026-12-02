@@ -35,7 +35,7 @@ DDC/CI 外接显示器。Linux 版用 Rust 重写核心逻辑，硬件后端换�
 | M1 | 核心协议、HID（hidraw）、扫描引擎、CLI | 完成 |
 | M2 | BLE（BlueZ）、显示器（DDC/CI）、通知、守护进程 | 完成 |
 | M3 | GTK4 + libadwaita 托盘与窗口 | 完成 |
-| M4 | AppImage + AUR 打包 | 计划中 |
+| M4 | AppImage + AUR 打包 | 进行中（AUR 包已就绪，AppImage 待做） |
 
 ## 用法
 
@@ -84,6 +84,16 @@ batteryharbord -v                # 常驻运行并打印每次轮询
 cargo build --workspace
 cargo test --workspace
 ```
+
+Arch / CachyOS 可以直接用仓库里的 PKGBUILD，从 release 标签构建并安装：
+
+```bash
+cd packaging
+makepkg -si
+```
+
+包里包含三个可执行文件，以及 udev 规则、systemd 用户单元、XDG autostart 入口、桌面入口和图标。
+AppImage 还没有做。
 
 设备表是数据，修改 `data/devices/*.devices` 后重新生成并检查漂移：
 

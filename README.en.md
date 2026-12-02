@@ -38,7 +38,7 @@ hardware backends for hidraw / BlueZ / i2c-dev.
 | M1 | Core protocols, HID (hidraw), scan engine, CLI | done |
 | M2 | BLE (BlueZ), displays (DDC/CI), notifications, daemon | done |
 | M3 | GTK4 + libadwaita tray and window | done |
-| M4 | AppImage + AUR packaging | planned |
+| M4 | AppImage + AUR packaging | in progress (AUR package ready, AppImage pending) |
 
 ## Usage
 
@@ -92,6 +92,17 @@ batteryharbord -v                # run in the foreground and log each pass
 cargo build --workspace
 cargo test --workspace
 ```
+
+On Arch / CachyOS, the PKGBUILD in this repository builds from the release tag and installs
+everything:
+
+```bash
+cd packaging
+makepkg -si
+```
+
+It installs the three binaries plus the udev rule, the systemd user unit, the XDG autostart
+entry, the desktop entry and the icon. The AppImage is not built yet.
 
 The device table is data. After editing `data/devices/*.devices`, regenerate it and check for
 drift:
