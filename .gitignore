@@ -1,0 +1,66 @@
+# Rust workspace output
+/target
+**/*.rs.bk
+*.pdb
+
+# Cargo lockfile: this workspace ships binaries, so the lockfile is committed.
+# (Cargo.lock is intentionally NOT ignored.)
+
+# macOS reference build artefacts (kept in macos/, never built here)
+macos/.build
+macos/build.noindex
+macos/DerivedData
+macos/.swiftpm
+macos/xcuserdata
+*.xcuserstate
+*.dSYM
+*.dmg
+*.zip
+*.noindex
+*.app
+
+# Python bytecode: scripts/ is tooling, not a package
+__pycache__
+*.pyc
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# Secrets and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.ed25519
+*.ppk
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+
+# Packaging output
+/packaging/out
+*.AppImage
+*.tar.zst
+/pkg
+/src
+
+# OS and editor junk
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+.idea
+.fleet
+node_modules

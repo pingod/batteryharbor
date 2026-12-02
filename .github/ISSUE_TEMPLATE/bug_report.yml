@@ -1,0 +1,130 @@
+name: Bug 报告
+description: 功能异常、崩溃或读数不对
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先看一眼 [已知限制](https://github.com/caigg188/batteryharbor/blob/main/docs/COMPATIBILITY.md#5-已知不支持与盲区)：外设休眠读不到电量、部分接线不透传 DDC、蓝牙不参与系统电量映射，这些都不是 bug。
+
+        **每份只报一种功能**。只涉及 USB 接收器时，可按 [USB 接收器支持报告](https://github.com/caigg188/batteryharbor#usb-接收器支持报告) 用 `--receiver-support` 采集单个接收器的 JSON；可省略槽号只收集元数据。
+
+        只分享你已核对的单接收器 JSON 和问题现象。请勿直接贴 `--dump`、`--hid`（含 `--hid --descriptors`）、`--ble`、`--probe`、`--ddc` 或 `BB_DEBUG` 的本地调试输出；不要附未经审查的全设备日志、原始帧或旧版 `diagnostics.json`。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 出问题的功能
+      multiple: false
+      options:
+        - USB 接收器（2.4G 电量）
+        - 蓝牙电量
+        - DDC 亮度
+        - DDC 音量
+        - 显示器媒体键转发
+        - 系统电量映射
+        - 界面与主题
+        - 启动、权限或登录项
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 发生了什么，和你的预期有什么不同？没有单接收器报告时，可写明已知 VID:PID、输入监控状态与具体现象。
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开应用，进入「概览」
+        2. 接上 USB 接收器
+        3. 刷新 2.4G 电量
+        4. 看到……
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: 复现频率
+      description: 偶发问题也值得报，但请写清出现过几次。
+      multiple: false
+      options:
+        - 每次都能复现
+        - 偶尔出现（约一半次数）
+        - 只出现过一次
+        - 还没试过第二次
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: permissions
+    attributes:
+      label: 相关授权状态
+      description: 在「通用设置 → 权限」可以看到。权限没给时，读不到数据是预期行为。
+      options:
+        - label: 输入监控已授权
+        - label: 蓝牙已允许
+        - label: 辅助功能已授权
+        - label: 不确定
+
+  - type: input
+    id: version
+    attributes:
+      label: 应用版本
+      description: 菜单栏面板或 `--version` 的输出
+      placeholder: 0.9.1
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: macOS 版本与芯片
+      placeholder: macOS 15.2 / Apple M2
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: 设备型号（涉及外设时填写）
+      description: 填所选功能对应的厂商型号，不要填自定义设备名、序列号或 UUID。
+      placeholder: Logitech G304 / Keychron K3 Max
+
+  - type: textarea
+    id: receiver_report
+    attributes:
+      label: 单接收器支持报告（仅 USB 接收器，可选）
+      description: 核对 `--receiver-support` 生成的单接收器 JSON 后再粘贴；请勿附完整诊断输出。
+      render: json
+
+  - type: textarea
+    id: link
+    attributes:
+      label: 链路细节（蓝牙或 DDC）
+      description: 蓝牙：问题出现时设备是否已连接、macOS 是否显示电量、BatteryHarbor 授权状态，不要提供 GATT 内容或设备 UUID。DDC：接线方式（直连或经扩展坞 / KVM）、能否读取、调节是否成功，不需要 EDID 或序列号。
+      placeholder: 蓝牙已连接，macOS 有电量，BatteryHarbor 已允许；读数一直停在 42% 不动。
+
+  - type: textarea
+    id: media
+    attributes:
+      label: 截图或录屏（可选）
+      description: 直接把图片拖进输入框即可。截图里如果带设备名或序列号，请先打码。
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已经看过已知限制，这不属于「外设休眠」「接线不透传 DDC」这类预期行为
+          required: true
+        - label: 我没有附全设备日志、原始帧或旧版 `diagnostics.json`
+          required: true

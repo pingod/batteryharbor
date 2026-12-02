@@ -1,0 +1,28 @@
+# Keychron 2.4G dongles. Two different firmware families behind unrelated protocols, so
+# they are separate records rather than one family with a mode flag.
+
+[keychron.link]
+# QMK raw HID collection (0xff60/0x61). The dongle answers only while the keyboard is
+# awake; the firmware has no battery-report command, so this shows link state only.
+MatchUsb               = 3434:d030, 3434:d031
+MatchUsagePage         = 0xff60
+MatchUsage             = 0x61
+Protocol               = keychronLink
+Name                   = Keychron Link 键盘
+Category               = Keyboard
+InputReports           = 0
+Verified               = model:"Keychron K3 Max Link"; test:testKeychronLink
+Note                   = Reader keeps the channel open for pushed reports.
+
+[keychron.ultralink]
+MatchUsb               = 3434:d028
+MatchInterface         = 4
+MatchUsagePage         = 0xff00
+MatchUsage             = 1
+ReportShape            = 0xb3:9:63
+ReportShape            = 0xb4:8:63
+Protocol               = keychron
+Name                   = Keychron Ultra-Link 8K (M5 / M6 8K)
+Category               = Mouse
+InputReports           = 0xb4
+Verified               = code:ReceiverTable.profile keychron branch

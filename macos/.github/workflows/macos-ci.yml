@@ -1,0 +1,111 @@
+name: macOS CI
+
+on:
+  pull_request:
+    # 文档/设计稿改动不触发 macOS 矩阵，避免占用排队与运行时间。
+    # 注意：main 的分支保护故意没有强制状态检查——paths-ignore 会让纯文档 PR 永远等不到
+    # 检查而无法合并。要改成强制检查，得先给纯文档 PR 补一个总会运行的轻量 job。
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'design/**'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: ${{ matrix.os }} (${{ matrix.role }})
+    strategy:
+      # 兼容性诊断：一条腿挂了不取消其余，矩阵全量给出报告。
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-26
+            role: primary
+            xcode: '26'
+            expect-archs: arm64
+          - os: macos-15
+            # 最老的托管系统：跑启动与快照，覆盖 NSVisualEffectView/材质回退路径。
+            role: legacy
+            xcode: '26'
+            expect-archs: arm64
+          - os: macos-26-intel
+            role: intel
+            xcode: '26'
+            expect-archs: x86_64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      BATTERYHARBOR_RUN_MACOS_INTEGRATION_TESTS: '0'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Select Xcode ${{ matrix.xcode }} (never hardcode an app path)
+        run: ./scripts/select-xcode.sh "${{ matrix.xcode }}"
+      - name: Record toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+          swift --version
+      - name: Check the device table is generated and valid
+        run: |
+          # The table is data: records in Devices/*.devices compiled into Swift by the
+          # generator. Editing one without regenerating is a stale-binary bug, so CI
+          # regenerates and fails on drift. No hardware needed.
+          ./scripts/device_registry.py --check
+          git diff --exit-code Sources/BatteryHarborCore/Registry/DeviceRegistry.generated.swift
+      - name: Check the compatibility document matches the device table
+        run: |
+          # The document is the public answer to "does my device work". It cites record ids
+          # and counts tested devices, so both are verified rather than proofread: a model:
+          # record missing from it, or a headline number that no longer adds up, fails here.
+          ./scripts/compat_doc.py --check
+      - name: Test without hardware or permissions
+        run: swift test
+      - name: Test release candidate checks without mounting disk images
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/release -v
+      - name: Assemble an ad hoc signed app
+        env:
+          CODE_SIGN_IDENTITY: '-'
+        run: ./build.sh
+      - name: Verify the app bundle without launching its UI
+        run: python3 scripts/release_candidate.py verify-app build.noindex/BatteryHarbor.app --require-ad-hoc
+      - name: Static compatibility gate (archs + weak-linked macOS 26 symbols)
+        run: |
+          bin=build.noindex/BatteryHarbor.app/Contents/MacOS/BatteryHarbor
+          archs="$(lipo -archs "$bin")"
+          if [[ "$archs" != "${{ matrix.expect-archs }}" ]]; then
+            echo "::error title=架构切片不符::expected '${{ matrix.expect-archs }}', got '$archs'"
+            exit 1
+          fi
+          if ! nm -m "$bin" | grep -q 'weak external _OBJC_CLASS_\$_NSGlassEffectView'; then
+            echo "::error title=弱链接缺失::NSGlassEffectView 不是 weak external，macOS 26 以下启动将崩溃（检查 #available 与 SDK 构建方式）"
+            exit 1
+          fi
+      - name: Contrast audit (white text on theme fills)
+        run: build.noindex/BatteryHarbor.app/Contents/MacOS/BatteryHarbor --contrast-audit
+      - name: Render synthetic UI in the optimized app without a window or hardware
+        run: |
+          app=build.noindex/BatteryHarbor.app/Contents/MacOS/BatteryHarbor
+          "$app" --snapshot-demo "$RUNNER_TEMP/overview.png" --scene first-use --offscreen
+          "$app" --snapshot-demo "$RUNNER_TEMP/permissions.png" --scene permissions --section general --size 1000x900 --offscreen
+          "$app" --snapshot-panel-demo "$RUNNER_TEMP/panel.png" --scene ddc-panel --offscreen
+          python3 - <<'PY'
+          import os, pathlib, struct
+
+          root = pathlib.Path(os.environ['RUNNER_TEMP'])
+          for name, size in {'overview': (2000, 1600), 'permissions': (2000, 1800), 'panel': (896, 1280)}.items():
+              image = (root / f'{name}.png').read_bytes()
+              assert image[:8] == b'\x89PNG\r\n\x1a\n' and len(image) > 1000, name
+              assert struct.unpack('>II', image[16:24]) == size, name
+          PY

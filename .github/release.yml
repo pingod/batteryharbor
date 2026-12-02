@@ -1,0 +1,28 @@
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+    authors:
+      - dependabot
+  categories:
+    - title: 协议与设备兼容
+      labels:
+        - protocol
+        - device
+        - device-test
+    - title: 新功能
+      labels:
+        - enhancement
+    - title: 修复
+      labels:
+        - bug
+    - title: 文档
+      labels:
+        - documentation
+    - title: 构建与 CI
+      labels:
+        - github_actions
+        - dependencies
+    - title: 其他改动
+      labels:
+        - "*"

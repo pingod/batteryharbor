@@ -1,0 +1,59 @@
+# MCHOSE receivers. Two ID families, and the battery report ID differs per firmware, so the
+# report shape decides which of the two is in use.
+
+[mchose.l7m7.r11]
+# 5253:1020 is shared by L7 / M7 and other paired models: keep the family name.
+MatchUsb               = 5253:1020
+MatchUsagePage         = 0xff01
+MatchUsage             = 1
+ReportShape            = 0x11:11:20
+Protocol               = mchose
+Name                   = MCHOSE L7 / M7 Receiver
+Category               = Mouse
+ReportID               = 0x11
+Verified               = code:ReceiverTable.modernProfile mchose branch
+
+[mchose.l7m7.r12]
+MatchUsb               = 5253:1020
+MatchUsagePage         = 0xff01
+MatchUsage             = 1
+ReportShape            = 0x12:11:64
+Protocol               = mchose
+Name                   = MCHOSE L7 / M7 Receiver
+Category               = Mouse
+ReportID               = 0x12
+Verified               = code:ReceiverTable.modernProfile mchose branch
+
+[mchose.a7v2.r11]
+MatchUsb               = 3837:100b
+MatchUsagePage         = 0xff01
+MatchUsage             = 1
+ReportShape            = 0x11:11:20
+Protocol               = mchose
+Name                   = MCHOSE A7 V2 Ultra Receiver
+Category               = Mouse
+ReportID               = 0x11
+Verified               = code:ReceiverTable.modernProfile mchose branch
+
+[mchose.a7v2.r12]
+MatchUsb               = 3837:100b
+MatchUsagePage         = 0xff01
+MatchUsage             = 1
+ReportShape            = 0x12:11:64
+Protocol               = mchose
+Name                   = MCHOSE A7 V2 Ultra Receiver
+Category               = Mouse
+ReportID               = 0x12
+Verified               = code:ReceiverTable.modernProfile mchose branch
+
+[mchose.k87v3]
+# Reports an exact product string, which is why this rule can afford to require it.
+MatchUsb               = 3837:1015
+MatchUsagePage         = 0xff80
+MatchUsage             = 1
+MatchProduct           = MCHOSE K87 V3 2.4G
+Protocol               = qhw
+Name                   = MCHOSE K87 V3
+Category               = Keyboard
+InputReports           = 0x4d
+Verified               = model:"MCHOSE K87 V3"; test:testQHW

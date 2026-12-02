@@ -1,0 +1,136 @@
+# Compx transport (report 8), used by Pulsar / VXE / VGN / ATK / Corsair / Hitscan.
+# The receiver IDs are shared across several products, so the name carries the family when
+# the ID alone cannot identify the model.
+
+[compx.pulsar]
+MatchUsb               = 3554:f508, 3554:f509
+MatchUsagePage         = 0xff02
+MatchUsage             = 2
+ReportShape            = 8:9:16
+ReportShape            = 8:8:16
+Protocol               = compx
+Name                   = Pulsar X2 V2 / X2H / X2A / Xlite V3 Receiver
+Category               = Mouse
+InputReports           = 8
+Verified               = code:ReceiverTable.modernProfile compx branch
+
+[compx.vxe]
+MatchUsb               = 3554:f58a
+MatchUsagePage         = 0xff02
+MatchUsage             = 2
+ReportShape            = 8:9:16
+ReportShape            = 8:8:16
+Protocol               = compx
+Name                   = VXE R1 Pro Max
+Category               = Mouse
+InputReports           = 8
+Verified               = code:ReceiverTable.modernProfile compx branch
+
+[compx.vgn]
+# f505 and f523 are different products on the same transport.
+MatchUsb               = 3554:f505
+MatchUsagePage         = 0xff02
+MatchUsage             = 2
+ReportShape            = 8:9:16
+ReportShape            = 8:8:16
+Protocol               = compx
+Name                   = VGN Dragonfly 4K Receiver
+Category               = Mouse
+InputReports           = 8
+Verified               = code:ReceiverTable.modernProfile compx branch
+
+[compx.terrap]
+MatchUsb               = 3554:f523
+MatchUsagePage         = 0xff02
+MatchUsage             = 2
+ReportShape            = 8:9:16
+ReportShape            = 8:8:16
+Protocol               = compx
+Name                   = Teevolution Terra Pro
+Category               = Mouse
+InputReports           = 8
+Verified               = code:ReceiverTable.modernProfile compx branch
+
+[compx.atk-r1se]
+MatchUsb               = 373b:1085
+MatchUsagePage         = 0xff02
+MatchUsage             = 2
+ReportShape            = 8:9:16
+ReportShape            = 8:8:16
+Protocol               = compx
+Name                   = ATK VXE R1 SE+
+Category               = Mouse
+InputReports           = 8
+Verified               = code:ReceiverTable.modernProfile compx branch
+
+[compx.atk-x1]
+MatchUsb               = 373b:101a
+MatchUsagePage         = 0xff02
+MatchUsage             = 2
+ReportShape            = 8:9:16
+ReportShape            = 8:8:16
+Protocol               = compx
+Name                   = ATK X1 Pro 1K
+Category               = Mouse
+InputReports           = 8
+Verified               = code:ReceiverTable.modernProfile compx branch
+
+[compx.atk-firex]
+MatchUsb               = 373b:101b
+MatchUsagePage         = 0xff02
+MatchUsage             = 2
+ReportShape            = 8:9:16
+ReportShape            = 8:8:16
+Protocol               = compx
+Name                   = ATK Fire X 8K
+Category               = Mouse
+InputReports           = 8
+Verified               = code:ReceiverTable.modernProfile compx branch
+
+[compx.pulsar-crazylight]
+MatchUsb               = 3710:5406
+MatchUsagePage         = 0xff02
+MatchUsage             = 2
+ReportShape            = 8:9:16
+ReportShape            = 8:8:16
+Protocol               = compx
+Name                   = Pulsar X2 CrazyLight Mini
+Category               = Mouse
+InputReports           = 8
+Verified               = code:ReceiverTable.modernProfile compx branch
+
+[compx.corsair]
+MatchUsb               = 1b1c:2b2a
+MatchUsagePage         = 0xff02
+MatchUsage             = 2
+ReportShape            = 8:9:16
+ReportShape            = 8:8:16
+Protocol               = compx
+Name                   = Corsair SABRE v2 PRO ULTRALIGHT
+Category               = Mouse
+InputReports           = 8
+Verified               = code:ReceiverTable.modernProfile compx branch
+
+[compx.hitscan]
+MatchUsb               = 3770:0200
+MatchUsagePage         = 0xff02
+MatchUsage             = 2
+ReportShape            = 8:9:16
+ReportShape            = 8:8:16
+Protocol               = compx
+Name                   = Hitscan Hyperlight
+Category               = Mouse
+InputReports           = 8
+Verified               = code:ReceiverTable.modernProfile compx branch
+
+[compx.atk-a9]
+# Same transport behind a composite interface whose primary usage is 0xff05, so this record
+# deliberately does not constrain the usage page -- the report-8 shapes are the evidence.
+MatchUsb               = 373b:11d9
+ReportShape            = 8:9:16
+ReportShape            = 8:8:16
+Protocol               = compx
+Name                   = ATK A9 Pro / 8K dongle
+Category               = Mouse
+InputReports           = 8
+Verified               = model:"ATK A9 Pro"; test:testCompx

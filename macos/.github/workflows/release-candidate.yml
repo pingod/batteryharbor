@@ -1,0 +1,92 @@
+name: macOS Release Candidate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-candidate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      BATTERYHARBOR_RUN_MACOS_INTEGRATION_TESTS: '0'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Select Xcode 26 (never hardcode an app path)
+        run: ./scripts/select-xcode.sh 26
+      - name: Record toolchain
+        run: |
+          test "$(uname -m)" = arm64
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+          swift --version
+      - name: Test without hardware or permissions
+        run: swift test
+      - name: Test release candidate checks without mounting disk images
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/release -v
+      - name: Build and package a release candidate
+        env:
+          CODE_SIGN_IDENTITY: '-'
+          RELEASE: '1'
+        run: |
+          export RELEASE_OUTPUT_DIR="$RUNNER_TEMP/batteryharbor-candidates"
+          if [[ -e "$RELEASE_OUTPUT_DIR" || -L "$RELEASE_OUTPUT_DIR" ]]; then
+            printf 'Expected a fresh output directory: %s\n' "$RELEASE_OUTPUT_DIR" >&2
+            exit 1
+          fi
+          exec ./package-swift.sh release
+      - name: Verify the candidate checksum
+        id: candidate
+        run: |
+          output_dir="$RUNNER_TEMP/batteryharbor-candidates"
+          shopt -s nullglob
+          candidates=("$output_dir"/BatteryHarbor-*-build*-macos-arm64_x86_64-candidate)
+          if (( ${#candidates[@]} != 1 )); then
+            printf 'Expected exactly one universal candidate in %s\n' "$output_dir" >&2
+            exit 1
+          fi
+          candidate_dir=${candidates[0]}
+          stem=${candidate_dir##*/}
+          if [[ ! -d "$candidate_dir" || -L "$candidate_dir" || "$stem" == *[!a-zA-Z0-9._+-]* ]]; then
+            printf 'Invalid candidate directory: %s\n' "$candidate_dir" >&2
+            exit 1
+          fi
+          dmg="$candidate_dir/$stem.dmg"
+          sums="$candidate_dir/SHA256SUMS"
+          for file in "$dmg" "$sums"; do
+            if [[ ! -f "$file" || -L "$file" || ! -s "$file" ]]; then
+              printf 'Missing or invalid candidate file: %s\n' "$file" >&2
+              exit 1
+            fi
+          done
+          (
+            cd "$candidate_dir"
+            if ! awk -v dmg="$stem.dmg" '
+              NR == 1 && substr($0, 65, 2) ~ /^ [ *]$/ && substr($0, 67) == dmg { matched = 1 }
+              END { exit !(NR == 1 && matched) }
+            ' SHA256SUMS; then
+              printf 'SHA256SUMS must name only %s\n' "$stem.dmg" >&2
+              exit 1
+            fi
+            shasum -a 256 -c SHA256SUMS
+          )
+          printf 'dmg=%s\nsums=%s\n' "$dmg" "$sums" >> "$GITHUB_OUTPUT"
+      - name: Upload verified candidate files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BatteryHarbor-macos-universal-candidate-${{ github.sha }}-attempt${{ github.run_attempt }}
+          path: |
+            ${{ steps.candidate.outputs.dmg }}
+            ${{ steps.candidate.outputs.sums }}
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

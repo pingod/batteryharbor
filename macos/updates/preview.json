@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "channel": "preview",
+  "version": "0.9.3",
+  "build": 31,
+  "minMacOS": "14.0",
+  "publishedAt": "2026-11-30T14:47:52Z",
+  "download": {
+    "url": "https://github.com/caigg188/batteryharbor/releases/download/v0.9.3-preview/BatteryHarbor-0.9.3-preview.zip",
+    "size": 5717516,
+    "sha256": "59d63043729406e9742fd0424804636ba985530ea073f4b6555fd92275807bcd"
+  },
+  "notes": {
+    "title": "官网入口与剩余续航预估",
+    "highlights": [
+      "新增剩余续航预估：菜单栏、设备列表和卡片显示「约 X 小时」",
+      "新增官方网站入口：通用设置 → 关于 → 官网（batteryharbor.cai2ai.com）",
+      "完善系统通知与低电量自动提醒说明，并校验通知权限状态",
+      "修正真机兼容性记录：显示器实测型号为 VX2457-2K-PRO"
+    ],
+    "url": "https://github.com/caigg188/batteryharbor/releases/tag/v0.9.3-preview"
+  }
+}

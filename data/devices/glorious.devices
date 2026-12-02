@@ -1,0 +1,69 @@
+# Glorious-family receivers: usage page 0xffff, 64-byte feature report 0.
+# Also carries LAMZU, WLmouse and the MCHOSE A5 Pro Max, which share this transport.
+
+[glorious.model-o]
+MatchUsb               = 258a:2022
+MatchUsagePage         = 0xffa0
+MatchUsage             = 1
+ReportShape            = 0:11:64
+Protocol               = glorious
+Name                   = Glorious Model O Wireless
+Category               = Mouse
+Verified               = code:ReceiverTable.profile glorious branch
+
+[glorious.model-o-ffff]
+# Same receiver, reported under the alternate usage page.
+MatchUsb               = 258a:2022
+MatchUsagePage         = 0xffff
+MatchUsage             = 1
+ReportShape            = 0:11:64
+Protocol               = glorious
+Name                   = Glorious Model O Wireless
+Category               = Mouse
+Verified               = code:ReceiverTable.profile glorious branch
+
+[glorious.lamzu-maya-x]
+MatchUsb               = 373e:001e
+MatchInterface         = 2
+MatchUsagePage         = 0xffff
+ReportShape            = 0:11:64
+Protocol               = glorious
+Name                   = LAMZU Maya X 8K
+Category               = Mouse
+Verified               = code:ReceiverTable.modernProfile glorious branch
+
+[glorious.wlmouse-max]
+MatchUsb               = 36a7:a880
+MatchUsagePage         = 0xffff
+ReportShape            = 0:11:64
+Protocol               = glorious
+Name                   = WLmouse Beast X Max
+Category               = Mouse
+Verified               = code:ReceiverTable.modernProfile glorious branch
+
+[glorious.wlmouse]
+MatchUsb               = 36a7:a887
+MatchUsagePage         = 0xffff
+ReportShape            = 0:11:64
+Protocol               = glorious
+Name                   = WLmouse Beast X
+Category               = Mouse
+Verified               = code:ReceiverTable.modernProfile glorious branch
+
+[glorious.wlmouse-mini-pro]
+MatchUsb               = 36a7:a868
+MatchUsagePage         = 0xffff
+ReportShape            = 0:11:64
+Protocol               = glorious
+Name                   = WLmouse Beast X Mini Pro
+Category               = Mouse
+Verified               = code:ReceiverTable.modernProfile glorious branch
+
+[glorious.mchose-a5]
+MatchUsb               = 2023:f013, 2023:f015
+MatchUsagePage         = 0xffff
+ReportShape            = 0:11:64
+Protocol               = glorious
+Name                   = MCHOSE A5 Pro Max
+Category               = Mouse
+Verified               = code:ReceiverTable.modernProfile glorious branch

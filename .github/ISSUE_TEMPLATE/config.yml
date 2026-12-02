@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 我的设备行不行？（兼容性与真机实测）
+    url: https://github.com/caigg188/batteryharbor/blob/main/docs/COMPATIBILITY.md
+    about: 按 VID:PID 或型号查已实测结果、代码支持范围和已知盲区，再决定要不要开 issue
+  - name: 装不上、读不到、DDC 不生效
+    url: https://github.com/caigg188/batteryharbor#已知限制
+    about: 权限、外设休眠、扩展坞与 HDR 这些常见原因，通常在这里已有答案
+  - name: 想补新设备兼容
+    url: https://github.com/caigg188/batteryharbor/blob/main/docs/PROTOCOL-REFERENCE.md
+    about: 协议事实、校验方式和已有实现都在这里；补型号通常只需要在 Devices/ 加一条记录

@@ -1,0 +1,165 @@
+# Razer HyperSpeed. The control interface number is part of the identity: keyboards answer
+# on interface 2 (or 3 for the mini layouts) and mice on interface 0, so one ID appearing on
+# two interfaces must not be opened twice.
+
+[razer.blackwidow-v3-pro]
+MatchUsb               = 1532:025c
+MatchInterface         = 2
+Protocol               = razer
+Name                   = Razer BlackWidow V3 Pro
+Category               = Keyboard
+Transaction            = 0x9f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.blackwidow-v3-mini-hyperspeed]
+MatchUsb               = 1532:0271
+MatchInterface         = 3
+Protocol               = razer
+Name                   = Razer BlackWidow V3 Mini HyperSpeed
+Category               = Keyboard
+Transaction            = 0x9f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.blackwidow-v4-mini-hyperspeed]
+MatchUsb               = 1532:02ba
+MatchInterface         = 3
+Protocol               = razer
+Name                   = Razer BlackWidow V4 Mini HyperSpeed
+Category               = Keyboard
+Transaction            = 0x9f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.blackwidow-v4-tenkeyless-hyperspeed]
+MatchUsb               = 1532:02d5
+MatchInterface         = 2
+Protocol               = razer
+Name                   = Razer BlackWidow V4 Tenkeyless HyperSpeed
+Category               = Keyboard
+Transaction            = 0x9f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.deathstalker-v2-pro]
+MatchUsb               = 1532:0290
+MatchInterface         = 2
+Protocol               = razer
+Name                   = Razer DeathStalker V2 Pro
+Category               = Keyboard
+Transaction            = 0x9f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.deathstalker-v2-pro-tkl]
+MatchUsb               = 1532:0296
+MatchInterface         = 2
+Protocol               = razer
+Name                   = Razer DeathStalker V2 Pro TKL
+Category               = Keyboard
+Transaction            = 0x9f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.viper-v2-pro]
+MatchUsb               = 1532:00a6
+MatchInterface         = 0
+Protocol               = razer
+Name                   = Razer Viper V2 Pro
+Category               = Mouse
+Transaction            = 0x1f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.viper-v3-pro]
+MatchUsb               = 1532:00c1
+MatchInterface         = 0
+Protocol               = razer
+Name                   = Razer Viper V3 Pro
+Category               = Mouse
+Transaction            = 0x1f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.deathadder-v3-pro]
+MatchUsb               = 1532:00b7
+MatchInterface         = 0
+Protocol               = razer
+Name                   = Razer DeathAdder V3 Pro
+Category               = Mouse
+Transaction            = 0x1f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.deathadder-v3-hyperspeed]
+MatchUsb               = 1532:00c5
+MatchInterface         = 0
+Protocol               = razer
+Name                   = Razer DeathAdder V3 HyperSpeed
+Category               = Mouse
+Transaction            = 0x1f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.viper-v4-pro]
+MatchUsb               = 1532:00e6
+MatchInterface         = 0
+Protocol               = razer
+Name                   = Razer Viper V4 Pro
+Category               = Mouse
+Transaction            = 0x1f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.deathadder-v4-pro-carbon-fiber]
+MatchUsb               = 1532:00f0
+MatchInterface         = 0
+Protocol               = razer
+Name                   = Razer DeathAdder V4 Pro Carbon Fiber
+Category               = Mouse
+Transaction            = 0x1f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.basilisk-v3-pro]
+MatchUsb               = 1532:00ab
+MatchInterface         = 0
+Protocol               = razer
+Name                   = Razer Basilisk V3 Pro
+Category               = Mouse
+Transaction            = 0x1f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.basilisk-v3-pro-35k]
+MatchUsb               = 1532:00cd
+MatchInterface         = 0
+Protocol               = razer
+Name                   = Razer Basilisk V3 Pro 35K
+Category               = Mouse
+Transaction            = 0x1f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.basilisk-v3-pro-35k-phantom-green]
+MatchUsb               = 1532:00d7
+MatchInterface         = 0
+Protocol               = razer
+Name                   = Razer Basilisk V3 Pro 35K Phantom Green
+Category               = Mouse
+Transaction            = 0x1f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.cobra-pro]
+MatchUsb               = 1532:00b0
+MatchInterface         = 0
+Protocol               = razer
+Name                   = Razer Cobra Pro
+Category               = Mouse
+Transaction            = 0x1f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.viper-mini-signature-edition]
+MatchUsb               = 1532:009f
+MatchInterface         = 0
+Protocol               = razer
+Name                   = Razer Viper Mini Signature Edition
+Category               = Mouse
+Transaction            = 0x1f
+Verified               = code:ReceiverTable.razerProfile table
+
+[razer.deathadder-v4-pro]
+MatchUsb               = 1532:00bf
+MatchInterface         = 0
+Protocol               = razer
+Name                   = Razer DeathAdder V4 Pro
+Category               = Mouse
+Transaction            = 0x1f
+Verified               = code:ReceiverTable.razerProfile table

@@ -1,0 +1,46 @@
+# Evision-platform keyboards on 0x320F:0x5088. The same ID ships with a 31-byte and a
+# 63-byte report, so the report shape -- not the ID -- decides which firmware it is.
+
+[atk.v75x]
+MatchUsb               = 320f:5088
+ReportShape            = 4:9:31
+ReportShape            = 4:8:31
+Protocol               = atkKeyboard
+Name                   = ATK V75X
+Category               = Keyboard
+ReportID               = 4
+PayloadLength          = 31
+InputReports           = 4
+Verified               = code:ReceiverTable.modernProfile atkKeyboard branch
+
+[atk.vgn-s99]
+# Naming by product string first: this branch is the one that yields "VGN S99".
+MatchUsb               = 320f:5088
+ReportShape            = 4:9:63
+ReportShape            = 4:8:63
+MatchVendorCollection  = true
+MatchProduct           = *S99*
+Protocol               = atkKeyboard
+Name                   = VGN S99
+Category               = Keyboard
+ReportID               = 4
+PayloadLength          = 63
+InputReports           = 4
+Verified               = model:"VGN S99"; test:testVGNKeyboardUsesTheATKFrameInA63ByteReport
+
+[atk.evision-generic]
+# Same 63-byte family. The vendor collection is a secondary collection here, so the match is
+# on the descriptor rather than the interface's primary usage. Falls back to the product
+# string, which is what actually tells these apart.
+MatchUsb               = 320f:5088
+ReportShape            = 4:9:63
+ReportShape            = 4:8:63
+MatchVendorCollection  = true
+Protocol               = atkKeyboard
+Name                   = {product|VGN / ATK 2.4G Keyboard}
+Category               = Keyboard
+ReportID               = 4
+PayloadLength          = 63
+InputReports           = 4
+Verified               = code:ReceiverTable.modernProfile evision 63-byte branch
+Note                   = Lower specificity than atk.vgn-s99 so the S99 name wins when it applies.

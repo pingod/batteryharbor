@@ -1,0 +1,55 @@
+name: Linux CI
+
+on:
+  pull_request:
+    paths-ignore:
+      - "macos/**"
+      - "**.md"
+      - "docs/**"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "macos/**"
+      - "**.md"
+      - "docs/**"
+  workflow_dispatch:
+
+concurrency:
+  group: linux-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: build, test, table drift
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Format
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace
+
+      - name: Device table is up to date
+        run: |
+          python3 scripts/device_registry.py --check
+          git diff --exit-code crates/batteryharbor-core/src/registry/generated.rs
+
+      - name: Compatibility document is consistent
+        run: python3 scripts/compat_doc.py --check
+
+      - name: Generator and document tests
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/release -v

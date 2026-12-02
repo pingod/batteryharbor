@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "channel": "stable",
+  "version": "0.9.1",
+  "build": 29,
+  "minMacOS": "14.0",
+  "publishedAt": "2026-11-30T09:00:00Z",
+  "notes": {
+    "title": "BatteryHarbor 0.9.1",
+    "highlights": []
+  }
+}

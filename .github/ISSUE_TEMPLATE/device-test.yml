@@ -1,0 +1,154 @@
+name: 真机测试报告
+description: 报告一台设备在一种连接或功能下的实测结果。不需要会写代码，10 分钟即可
+title: "[真机测试] "
+labels: ["device-test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢实测！你这一条会进 [兼容性与真机实测](https://github.com/caigg188/batteryharbor/blob/main/docs/COMPATIBILITY.md)，让下一个人不用再赌一次。
+
+        **三条硬规则**
+
+        1. **每份只报一种**：USB 接收器 / 蓝牙 / DDC 亮度 / DDC 音量。同一台设备测了两条链路，就开两份。
+        2. **只报实机结果**：没插过、只是推测的，请改提 [功能建议](https://github.com/caigg188/batteryharbor/issues/new?template=feature_request.yml)。
+        3. **只贴核对过的单接收器 JSON**。`--dump`、`--hid`、`--ble`、`--probe`、`--ddc`、`BB_DEBUG` 的输出包含标识符和原始帧，**不要贴**。
+
+        测 2.4G 之前，请先断开这台设备的蓝牙——两条链路同时在线时，厂商通道经常只回错误帧。
+        完整说明见 [怎么提交一份实测](https://github.com/caigg188/batteryharbor/blob/main/docs/COMPATIBILITY.md#6-提交一份实测不需要会写代码)。
+
+  - type: dropdown
+    id: test
+    attributes:
+      label: 测试项
+      description: 只选一项。同一台设备的两条链路请分别提交。
+      multiple: false
+      options:
+        - USB 接收器（2.4G 电量）
+        - 蓝牙电量
+        - DDC 亮度
+        - DDC 音量
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: 设备型号
+      description: 填厂商型号；显示器填显示器型号。不要填自定义设备名、序列号或 UUID。
+      placeholder: Logitech G304 / Keychron K3 Max / VX2457-2K-PRO
+    validations:
+      required: true
+
+  - type: input
+    id: firmware
+    attributes:
+      label: 固件版本（知道就填）
+      description: 键盘鼠标的固件号、显示器固件或接收器版本。固件一换回包就可能变，这一项对复核很关键。
+      placeholder: 键盘固件 1.2.3 / 接收器无版本号
+
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: 结果
+      description: 选最接近的一项。读到了但数值明显不对，也算失败。
+      multiple: false
+      options:
+        - 全部正常（读到了合理读数）
+        - 部分正常（能识别，但某项做不到）
+        - 完全读不到（识别了，但没有读数）
+        - 没被识别（显示「未识别」占位行）
+        - 数值明显不对
+        - 不确定
+    validations:
+      required: true
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: 实测现象
+      description: 看到了什么、和预期差在哪。写清当时的条件：接收器在位吗、外设休眠了吗、蓝牙断开了吗。
+      placeholder: |
+        接收器在位，外设已开机；显示「未识别该接收器的电量协议」；
+        蓝牙已断开；输入监控已授权。
+    validations:
+      required: true
+
+  - type: input
+    id: reading
+    attributes:
+      label: 读到的电量（知道就填）
+      description: 数值加上你的判断依据，例如厂商软件、系统电池菜单或同一台设备的另一条链路。
+      placeholder: 87%，与 Logitech G HUB 的 85% 接近
+
+  - type: checkboxes
+    id: conditions
+    attributes:
+      label: 测试条件（2.4G 必填，其它可跳过）
+      options:
+        - label: 测试时这台设备的蓝牙已断开
+        - label: 接收器插在直连 USB 口，没有经过扩展坞或 KVM
+        - label: 外设已开机并切到 2.4G，不是休眠状态
+        - label: 「输入监控」已授权（可在 设置 → 权限 查看）
+
+  - type: textarea
+    id: receiver_report
+    attributes:
+      label: 单接收器支持报告（仅 2.4G，可选但很有用）
+      description: 运行 `--receiver-support preview <VID:PID> [槽号]`，核对输出后粘贴。拿不到也能报，在「实测现象」里写清 VID:PID 即可。
+      render: json
+
+  - type: textarea
+    id: bluetooth
+    attributes:
+      label: 连接与授权（仅蓝牙）
+      description: 测试时设备是否已连接、macOS 自己有没有显示电量、BatteryHarbor 的蓝牙授权状态。不要贴 GATT 内容或设备 UUID。
+      placeholder: 已连接；macOS 电池菜单有电量；BatteryHarbor 蓝牙已允许。
+
+  - type: textarea
+    id: ddc
+    attributes:
+      label: 接线与结果（仅 DDC）
+      description: 写清 HDMI / DisplayPort / USB-C、直连还是经扩展坞或 KVM、能否读到当前值、调节后是否真的生效、Mac 是 Apple Silicon 还是 Intel。不需要 EDID 或序列号。
+      placeholder: USB-C 经扩展坞；能读到亮度 60，调到 80 后显示器确实变亮；M2 Pro。
+
+  - type: input
+    id: environment
+    attributes:
+      label: macOS 版本与芯片
+      placeholder: macOS 26.1 / Apple M2 Pro
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: BatteryHarbor 版本
+      description: 菜单栏面板底部，或 `--version` 的输出
+      placeholder: 0.9.1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: credit
+    attributes:
+      label: 收录方式
+      description: 合入后你的结果会写进兼容表。
+      multiple: false
+      options:
+        - 署 GitHub 用户名 + 链接到本 issue
+        - 只写「用户报告」，不署名
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 这是实机测试，不是推测结果
+          required: true
+        - label: 我没有附全设备日志、原始帧或旧版 `diagnostics.json`
+          required: true
+        - label: 我确认上面没有序列号、UUID 或自定义设备名
+          required: true

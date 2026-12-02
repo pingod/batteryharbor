@@ -1,0 +1,46 @@
+# ASUS ROG. The OMNI keyboard spans two interfaces: the receiver answers on interface 0 and
+# the battery lives on interface 2, so it is modelled as a record plus a peer.
+
+[asus.harpe]
+MatchUsb               = 0b05:1ad0
+MatchInterface         = 2
+MatchUsagePage         = 0xff01
+MatchUsage             = 3
+ReportShape            = 3:9:63
+ReportShape            = 3:8:63
+Protocol               = asusMouse
+Name                   = ASUS ROG Harpe II Ace / Extreme Receiver
+Category               = Mouse
+InputReports           = 3
+Verified               = code:ReceiverTable.modernProfile asus mouse branch
+
+[asus.omni]
+# interface 2 is where this receiver's own collection lives; the keyboard collection on the
+# same interface carries the battery. locationID != 0 means a real USB port rather than a
+# synthesised entry -- Location changes with the port, so only its presence is matched.
+MatchUsb               = 0b05:1ace
+MatchInterface         = 2
+MatchUsagePage         = 0xff02
+MatchUsage             = 1
+MatchLocationNonZero   = true
+ReportShape            = 1:9:63
+ReportShape            = 1:8:63
+Protocol               = asusOmni
+Name                   = ASUS ROG OMNI Keyboard
+Category               = Keyboard
+InputReports           = 1
+Peer                   = asus.omni.keyboard
+Verified               = code:ReceiverTable.modernProfile asus OMNI branch
+Note                   = Pairing query runs on this interface; the reading comes from the peer.
+
+[asus.omni.keyboard]
+# Interface 2 of the same receiver, keyboard collection. Battery report 2 lives here.
+Role                   = peer
+MatchUsb               = 0b05:1ace
+MatchInterface         = 2
+MatchUsagePage         = 0xff00
+MatchUsage             = 2
+ReportShape            = 2:9:63
+Protocol               = asusOmni
+ReportID               = 2
+Verified               = code:ReceiverTable.isASUSOmniBatteryInterface

@@ -1,0 +1,49 @@
+# Logitech HID++ 2.0 receivers.
+#
+# One protocol, three ways to recognise it, because Logitech uses several receiver
+# generations and the product string is unreliable (Unifying/Bolt often report an empty or
+# localised name, and the Superstrike dongle reports something else entirely).
+# Every rule still requires the 6-byte HID++ short report: the ID alone must never be
+# enough to open a device.
+
+[logitech.named]
+# Deliberately does not require the HID++ short report: a receiver whose product string says
+# "receiver" is shown even when its descriptor cannot be queried, so the user sees the device
+# instead of nothing. The query paths refuse to talk to it on their own (see
+# ReceiverSupportTests.testNameOnlyLogitechMatchDoesNotIssueHIDPPQueries).
+MatchUsb               = 046d:*
+MatchUsagePage         = 0xff00
+MatchUsage             = 1
+MatchProduct           = *receiver*
+Protocol               = logitech
+Name                   = {product|Logitech Receiver}
+Category               = Mouse
+Slots                  = 6
+InputReports           = 0x10, 0x11
+Verified               = code:ReceiverTable.profile named-receiver branch; test:testLogitechBattery, test:testKnownLogitechReceiverIDsNeedTheHidppCollection
+Note                   = Product-name rule; kept because Bolt/Unifying strings vary by locale.
+
+[logitech.superstrike]
+MatchUsb               = 046d:c54d
+MatchUsagePage         = 0xff00
+MatchUsage             = 1
+ReportShape            = 0x10:9:6
+Protocol               = logitech
+Name                   = {product|Logitech Receiver}
+Category               = Mouse
+Slots                  = 6
+InputReports           = 0x10, 0x11
+Verified               = code:ReceiverTable.profile superstrike branch
+
+[logitech.known]
+# Unifying (c52b), nano (c532), Lightspeed (c539), Bolt (c548), Pro (c53f).
+MatchUsb               = 046d:c52b, 046d:c532, 046d:c539, 046d:c548, 046d:c53f
+MatchUsagePage         = 0xff00
+MatchUsage             = 1
+ReportShape            = 0x10:9:6
+Protocol               = logitech
+Name                   = {product|Logitech Receiver}
+Category               = Mouse
+Slots                  = 6
+InputReports           = 0x10, 0x11
+Verified               = model:"MX Master 3S + Bolt"; test:testLogitechBattery, test:testKnownLogitechReceiverIDsNeedTheHidppCollection

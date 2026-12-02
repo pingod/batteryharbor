@@ -1,0 +1,108 @@
+# AULA and the remaining single-receiver protocols: YJX, Endgame Gear, VAXEE, Nordic
+# reference dongle, PMO.
+
+[aula.f75]
+MatchUsb               = 3554:fa09
+MatchUsagePage         = 0xff02
+ReportShape            = 0x13:9:19
+ReportShape            = 0x13:8:19
+Protocol               = aulaF75
+Name                   = AULA F75
+Category               = Keyboard
+InputReports           = 0x13
+Verified               = code:ReceiverTable.profile AULA F75 branch
+
+[aula.sc580]
+# 32-byte feature report: this one answers a Feature request, not an Output report.
+MatchUsb               = 089d:062f
+MatchUsagePage         = 0xff00
+MatchUsage             = 1
+ReportShape            = 0x0f:11:32
+Protocol               = aulaSC580
+Name                   = AULA SC580
+Category               = Mouse
+Verified               = code:ReceiverTable.profile AULA SC580 branch
+
+[yjx.receiver]
+# The descriptor signatures are the evidence here: the product string and ID alone are too
+# generic across the many rebrands of this receiver.
+MatchUsb               = a8a5:2255
+MatchUsagePage         = 1
+MatchUsage             = 2
+MatchDescriptor        = 06 ab ff 09 00 a1 01 85 ab
+MatchDescriptor        = 06 01 ff 09 10 a1 01 85 f0
+Protocol               = yjx
+Name                   = USB Receiver (YJX)
+Category               = Mouse
+InputReports           = 0xab, 0xf0
+Verified               = code:ReceiverTable.profile YJX branch
+Note                   = Owns its channel: the reader keeps it open for pushed reports.
+
+[endgamegear.xm2w]
+MatchUsb               = 3367:*
+MatchUsagePage         = 0xff01
+MatchUsage             = 1
+ReportShape            = 0xa1:11:64
+Protocol               = endgameGear
+Name                   = Endgame Gear XM2w / OP1W Receiver
+Category               = Mouse
+Verified               = code:ReceiverTable.modernProfile endgame branch
+
+[vaxee.wireless]
+MatchUsb               = 3057:*
+MatchUsagePage         = 0xff05
+ReportShape            = 0x0e:11:64
+Protocol               = vaxee
+Name                   = VAXEE / ZYGEN Wireless Receiver
+Category               = Mouse
+Verified               = code:ReceiverTable.modernProfile vaxee branch
+
+[nordic.dongle]
+MatchUsb               = 1915:*
+MatchUsagePage         = 0xffa0
+ReportShape            = 0x05:11:32
+Protocol               = nordicDongle
+Name                   = Nordic 2.4G Receiver
+Category               = Mouse
+Verified               = code:ReceiverTable.modernProfile nordic branch
+
+[pmo.pmo80]
+MatchUsb               = 36b0:3002
+MatchUsagePage         = 0xff60
+MatchUsage             = 0x61
+Protocol               = pmo
+Name                   = PMO80 键盘
+Category               = Keyboard
+InputReports           = 0
+Verified               = model:"PMO80"; test:testPMO80Battery
+Note                   = Session protocol: start, query, finish. Budget minimum is enforced in the engine.
+
+[steelseries.aerox-3]
+MatchUsb               = 1038:1838, 1038:1878
+MatchUsagePage         = 0xffc0
+ReportShape            = 0:9:64
+Protocol               = steelSeries
+Name                   = SteelSeries Aerox 3 Wireless
+Category               = Mouse
+InputReports           = 0
+Verified               = code:ReceiverTable.profile steelSeries branch
+
+[steelseries.aerox-5]
+MatchUsb               = 1038:1852, 1038:185c, 1038:1860
+MatchUsagePage         = 0xffc0
+ReportShape            = 0:9:64
+Protocol               = steelSeries
+Name                   = SteelSeries Aerox 5 Wireless
+Category               = Mouse
+InputReports           = 0
+Verified               = code:ReceiverTable.profile steelSeries branch
+
+[steelseries.aerox-9]
+MatchUsb               = 1038:1858, 1038:1874
+MatchUsagePage         = 0xffc0
+ReportShape            = 0:9:64
+Protocol               = steelSeries
+Name                   = SteelSeries Aerox 9 Wireless
+Category               = Mouse
+InputReports           = 0
+Verified               = code:ReceiverTable.profile steelSeries branch
