@@ -19,12 +19,33 @@ pub enum WirelessPeripheralLink {
     Offline,
 }
 
+impl WirelessPeripheralLink {
+    /// The Swift raw value, which the support JSON already used and a saved report keeps.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Unconfirmed => "unconfirmed",
+            Self::Online => "online",
+            Self::Offline => "offline",
+        }
+    }
+}
+
 /// A cache can still be shown when its value is not confirmed by the latest query.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WirelessReadingAvailability {
     Unavailable,
     Current,
     Cached,
+}
+
+impl WirelessReadingAvailability {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Unavailable => "unavailable",
+            Self::Current => "current",
+            Self::Cached => "cached",
+        }
+    }
 }
 
 /// Machine-readable causes; never infer them from a localized status message.
@@ -37,6 +58,22 @@ pub enum WirelessReadIssue {
     NoResponse,
     NoBatteryLevel,
     WaitingForPush,
+}
+
+impl WirelessReadIssue {
+    /// The Swift raw value. Never the localized status message: a report keeps the machine
+    /// name so it can be grouped even when the wording changes.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::InputMonitoringRequired => "inputMonitoringRequired",
+            Self::InputMonitoringDenied => "inputMonitoringDenied",
+            Self::InterfaceUnavailable => "interfaceUnavailable",
+            Self::UnsupportedProtocol => "unsupportedProtocol",
+            Self::NoResponse => "noResponse",
+            Self::NoBatteryLevel => "noBatteryLevel",
+            Self::WaitingForPush => "waitingForPush",
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -1144,11 +1144,26 @@ impl BatteryEngine {
 
     fn record_open_failure(&self, error: ChannelError, physical: &str) {
         let code = error_code(error);
-        if error.is_permission() && self.hid_access() != InputAccess::Granted {
+        if error.is_permission()
+            && self.wait_for_input_monitoring
+            && self.hid_access() != InputAccess::Granted
+        {
             self.set_receiver_problem(
                 Some(WirelessReadProblem::new(
                     WirelessReadIssue::InputMonitoringDenied,
                     format!("设备访问被拒绝 {code}；请检查输入监控权限"),
+                )),
+                physical,
+            );
+        } else if error.is_permission() {
+            // Linux has no Input Monitoring grant: a refused open is the udev rule, not a
+            // permission prompt, and the remedy is the one `setup udev` installs.
+            self.set_receiver_problem(
+                Some(WirelessReadProblem::new(
+                    WirelessReadIssue::InterfaceUnavailable,
+                    format!(
+                        "无法打开接收器接口 {code}；运行 `sudo batteryharbor setup udev` 后重新插拔"
+                    ),
                 )),
                 physical,
             );

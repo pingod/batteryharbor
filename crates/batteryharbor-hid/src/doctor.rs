@@ -296,6 +296,17 @@ mod tests {
         assert_eq!(check_udev(&path).status, CheckStatus::Ok);
     }
 
+    /// The packaged file is what AppImage and AUR users install by hand; it must be the exact
+    /// rules `setup udev` writes, or `doctor` would report a package rule it disagrees with.
+    #[test]
+    fn the_packaged_rule_file_matches_the_generated_rules() {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../packaging/udev/60-batteryharbor.rules");
+        let packaged = fs::read_to_string(&path)
+            .unwrap_or_else(|error| panic!("cannot read {}: {error}", path.display()));
+        assert_eq!(packaged, udev_rules());
+    }
+
     #[test]
     fn no_devices_is_a_warning_not_an_error() {
         let report = diagnose(&[], Path::new("/nonexistent"));

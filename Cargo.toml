@@ -4,11 +4,13 @@ members = [
     "crates/batteryharbor-core",
     "crates/batteryharbor-engine",
     "crates/batteryharbor-hid",
+    "crates/batteryharbor-cli",
 ]
 default-members = [
     "crates/batteryharbor-core",
     "crates/batteryharbor-engine",
     "crates/batteryharbor-hid",
+    "crates/batteryharbor-cli",
 ]
 
 [workspace.package]

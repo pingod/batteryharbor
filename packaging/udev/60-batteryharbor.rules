@@ -1,0 +1,4 @@
+# BatteryHarbor: allow the seat user to talk to HID receivers and i2c monitors.
+# Installed by `batteryharbor setup udev`.
+SUBSYSTEM=="hidraw", TAG+="uaccess"
+SUBSYSTEM=="i2c-dev", TAG+="uaccess"
