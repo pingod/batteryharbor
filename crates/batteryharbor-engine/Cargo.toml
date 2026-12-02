@@ -1,0 +1,17 @@
+[package]
+name = "batteryharbor-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "The 2.4 GHz receiver scheduling engine and its replay test kit"
+
+[dependencies]
+batteryharbor-core = { path = "../batteryharbor-core" }
+serde_json = { workspace = true }
+libc = { workspace = true }
+rand = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

@@ -1,0 +1,15 @@
+[package]
+name = "batteryharbor-hid"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Linux hidraw transport and sysfs enumeration for BatteryHarbor"
+
+[dependencies]
+batteryharbor-core = { path = "../batteryharbor-core" }
+libc = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

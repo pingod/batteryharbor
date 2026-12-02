@@ -124,6 +124,27 @@ impl StandardBattery {
         }
         candidates.pop().map(|(field, _)| field)
     }
+
+    /// The Feature elements a parsed descriptor declares on the battery usage pages.
+    ///
+    /// IOKit hands macOS this list directly; on Linux the descriptor is all there is, so the
+    /// same filter runs over [`crate::hid::descriptor::feature_items`].
+    pub fn elements(descriptor: &[u8]) -> Vec<HIDElementInfo> {
+        crate::hid::descriptor::feature_items(descriptor)
+            .into_iter()
+            .filter(|item| Self::label(item.usage_page, item.usage).is_some())
+            .map(|item| HIDElementInfo {
+                usage_page: item.usage_page,
+                usage: item.usage,
+                report_id: item.report_id,
+                report_size: item.report_size,
+                report_count: item.report_count,
+                logical_minimum: item.logical_minimum,
+                logical_maximum: item.logical_maximum,
+                is_feature: true,
+            })
+            .collect()
+    }
 }
 
 #[cfg(test)]

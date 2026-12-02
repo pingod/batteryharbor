@@ -8,8 +8,16 @@ repository.workspace = true
 description = "Platform-neutral battery protocols, device registry and policy for BatteryHarbor"
 
 [dependencies]
+libc = { workspace = true }
 serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+base64 = { workspace = true, optional = true }
+ed25519-dalek = { workspace = true, optional = true }
+
+[dev-dependencies]
+ed25519-dalek = { workspace = true, features = ["rand_core"] }
 
 [features]
 default = []
 serde = ["dep:serde"]
+update = ["serde", "dep:serde_json", "dep:base64", "dep:ed25519-dalek"]

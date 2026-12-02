@@ -3,4 +3,7 @@
 
 pub mod descriptor;
 
-pub use descriptor::{has_vendor_collection, matches_report_shape, primary_usage};
+pub use descriptor::{
+    FeatureItem, feature_items, has_vendor_collection, matches_report_shape, numbered_reports,
+    primary_usage, report_bits, report_length,
+};
