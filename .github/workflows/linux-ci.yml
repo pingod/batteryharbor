@@ -34,6 +34,14 @@ jobs:
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
 
+      # The GUI crate links GTK4 and libadwaita, so the sys crates need their pkg-config
+      # files. Ubuntu 24.04 ships GTK 4.14 and libadwaita 1.5, the versions the port targets.
+      - name: Install GTK and hardware libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-4-dev libadwaita-1-dev libudev-dev libusb-1.0-0-dev
+
       - name: Format
         run: cargo fmt --all -- --check
 
