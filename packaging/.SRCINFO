@@ -1,6 +1,6 @@
 pkgbase = batteryharbor
 	pkgdesc = Every battery, one harbor — peripheral and display battery levels on Linux
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/pingod/batteryharbor
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = batteryharbor
 	depends = gtk4
 	depends = libadwaita
 	depends = hicolor-icon-theme
-	source = batteryharbor-0.1.0.tar.gz::https://github.com/pingod/batteryharbor/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = f8f18f97668072f33a465fdc170904ebb0e5539e19bac9396ac2a0612da92107
+	source = batteryharbor-0.1.1.tar.gz::https://github.com/pingod/batteryharbor/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = c58c833ae1f3aa9aa68e2028f0e41ce581d79ef121338103b3b83e31e4f9e8ef
 
 pkgname = batteryharbor

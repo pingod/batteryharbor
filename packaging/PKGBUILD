@@ -9,7 +9,7 @@
 # users who prefer it (`systemctl --user enable --now batteryharbord`).
 
 pkgname=batteryharbor
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Every battery, one harbor — peripheral and display battery levels on Linux"
 arch=(x86_64 aarch64)
@@ -17,10 +17,8 @@ url="https://github.com/pingod/batteryharbor"
 license=(MIT)
 depends=(gtk4 libadwaita hicolor-icon-theme)
 makedepends=(cargo pkgconf rust)
-# The desktop entry, the autostart entry and the icon are read from this directory instead of
-# the release tarball: they were added after v0.1.0, so the tag does not contain them.
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f8f18f97668072f33a465fdc170904ebb0e5539e19bac9396ac2a0612da92107')
+sha256sums=('c58c833ae1f3aa9aa68e2028f0e41ce581d79ef121338103b3b83e31e4f9e8ef')
 
 build() {
   cd "$pkgname-$pkgver"
@@ -43,12 +41,12 @@ package() {
     "$pkgdir/usr/lib/udev/rules.d/60-batteryharbor.rules"
   install -Dm644 packaging/systemd/batteryharbord.service \
     "$pkgdir/usr/lib/systemd/user/batteryharbord.service"
-  install -Dm644 "$startdir/autostart/batteryharbord.desktop" \
+  install -Dm644 "packaging/autostart/batteryharbord.desktop" \
     "$pkgdir/etc/xdg/autostart/batteryharbord.desktop"
 
-  install -Dm644 "$startdir/batteryharbor.desktop" \
+  install -Dm644 "packaging/batteryharbor.desktop" \
     "$pkgdir/usr/share/applications/io.github.pingod.BatteryHarbor.desktop"
-  install -Dm644 "$startdir/icons/io.github.pingod.BatteryHarbor.png" \
+  install -Dm644 "packaging/icons/io.github.pingod.BatteryHarbor.png" \
     "$pkgdir/usr/share/icons/hicolor/512x512/apps/io.github.pingod.BatteryHarbor.png"
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
