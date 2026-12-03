@@ -1,0 +1,43 @@
+#!/bin/sh
+# BatteryHarbor AppRun.
+#
+# Launches the window by default. The bundled command line tools stay reachable from the
+# same file:
+#
+#   BatteryHarbor-x86_64.AppImage                    # the window
+#   BatteryHarbor-x86_64.AppImage batteryharbor ...  # the CLI
+#   BatteryHarbor-x86_64.AppImage batteryharbord ... # the reminder daemon
+#
+# Set BATTERYHARBOR_GDK_BACKEND to override the GDK backend list (default: wayland,x11).
+set -e
+
+HERE="$(dirname "$(readlink -f "$0")")"
+export PATH="$HERE/usr/bin${PATH:+:$PATH}"
+
+# Remember a theme the caller chose; the GTK hook below overwrites it with Adwaita.
+caller_gtk_theme="${GTK_THEME-}"
+
+for hook in "$HERE"/apprun-hooks/*.sh; do
+    if [ -r "$hook" ]; then
+        . "$hook"
+    fi
+done
+
+if [ -n "$caller_gtk_theme" ]; then
+    export GTK_THEME="$caller_gtk_theme"
+fi
+
+# linuxdeploy-plugin-gtk pins GDK_BACKEND=x11; GTK 4 prefers Wayland when the session has it
+# and falls back to X11 otherwise.
+: "${BATTERYHARBOR_GDK_BACKEND:=wayland,x11}"
+export GDK_BACKEND="$BATTERYHARBOR_GDK_BACKEND"
+
+case "${1-}" in
+    batteryharbor|batteryharbord|batteryharbor-gui)
+        bin="$1"
+        shift
+        exec "$HERE/usr/bin/$bin" "$@"
+        ;;
+esac
+
+exec "$HERE/usr/bin/batteryharbor-gui" "$@"

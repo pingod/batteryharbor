@@ -11,10 +11,10 @@
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT">
 </p>
 
-> **Port in progress.** This repository is being migrated from the upstream native macOS app
-> (Swift + SwiftUI) to a Linux app (Rust + GTK4). The core, CLI, reminder daemon and the GTK4
-> window/tray are usable; AppImage and AUR packaging come next. The upstream macOS sources are
-> kept in [`macos/`](macos/) as a porting reference.
+> **Port in progress.** This repository has been migrated from the upstream native macOS app
+> (Swift + SwiftUI) to a Linux app (Rust + GTK4): the core, CLI, reminder daemon, GTK4
+> window/tray, AppImage and AUR package all work. The upstream macOS sources are kept in
+> [`macos/`](macos/) as a porting reference.
 
 Three hard rules, unchanged from upstream:
 
@@ -38,7 +38,7 @@ hardware backends for hidraw / BlueZ / i2c-dev.
 | M1 | Core protocols, HID (hidraw), scan engine, CLI | done |
 | M2 | BLE (BlueZ), displays (DDC/CI), notifications, daemon | done |
 | M3 | GTK4 + libadwaita tray and window | done |
-| M4 | AppImage + AUR packaging | in progress (AUR package ready, AppImage pending) |
+| M4 | AppImage + AUR packaging | done |
 
 ## Usage
 
@@ -102,7 +102,33 @@ makepkg -si
 ```
 
 It installs the three binaries plus the udev rule, the systemd user unit, the XDG autostart
-entry, the desktop entry and the icon. The AppImage is not built yet.
+entry, the desktop entry and the icon.
+
+There is also a single-file AppImage. It bundles GTK 4, libadwaita and GLib but **not glibc**:
+how old a distribution it runs on is decided by the distribution it is built on.
+
+```bash
+./packaging/appimage/build.sh            # build on this host
+./packaging/appimage/build-portable.sh   # build in an Ubuntu 24.04 container (needs docker/podman)
+# -> target/appimage/BatteryHarbor-0.1.0-x86_64.AppImage
+```
+
+The Ubuntu 24.04 build needs glibc >= 2.39 (Ubuntu 24.04, Fedora 40, Arch, …); a host build
+needs whatever glibc that host has. The AppImage carries GTK 4, libadwaita, the Adwaita icon
+theme and librsvg.
+
+The AppImage cannot write a udev rule into `/etc` by itself, so install the rule once and
+replug the receiver:
+
+```bash
+sudo ./BatteryHarbor-0.1.0-x86_64.AppImage batteryharbor setup udev
+./BatteryHarbor-0.1.0-x86_64.AppImage                                 # the window
+./BatteryHarbor-0.1.0-x86_64.AppImage batteryharbor doctor            # the CLI, same file
+./BatteryHarbor-0.1.0-x86_64.AppImage batteryharbord                  # the reminder daemon
+```
+
+It installs no autostart entry; for reminders at login, point a `.desktop` file in
+`~/.config/autostart/` at `batteryharbord`.
 
 The device table is data. After editing `data/devices/*.devices`, regenerate it and check for
 drift:

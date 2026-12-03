@@ -11,9 +11,9 @@ Linux 上的 2.4G 与蓝牙外设电量工具。</p>
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT">
 </p>
 
-> **移植进行中。** 本仓库正从上游的 macOS 原生应用（Swift + SwiftUI）迁移为 Linux 版
-> （Rust + GTK4）。核心、CLI、提醒守护进程与 GTK4 窗口/托盘已经可用；AppImage 与 AUR
-> 打包是下一步。上游的 macOS 源码保留在 [`macos/`](macos/) 作为移植对照。
+> **移植进行中。** 本仓库已从上游的 macOS 原生应用（Swift + SwiftUI）迁移为 Linux 版
+> （Rust + GTK4）：核心、CLI、提醒守护进程、GTK4 窗口/托盘，以及 AppImage 与 AUR 包都已
+> 可用。上游的 macOS 源码保留在 [`macos/`](macos/) 作为移植对照。
 
 三条硬约束，与上游一致：
 
@@ -35,7 +35,7 @@ DDC/CI 外接显示器。Linux 版用 Rust 重写核心逻辑，硬件后端换�
 | M1 | 核心协议、HID（hidraw）、扫描引擎、CLI | 完成 |
 | M2 | BLE（BlueZ）、显示器（DDC/CI）、通知、守护进程 | 完成 |
 | M3 | GTK4 + libadwaita 托盘与窗口 | 完成 |
-| M4 | AppImage + AUR 打包 | 进行中（AUR 包已就绪，AppImage 待做） |
+| M4 | AppImage + AUR 打包 | 完成 |
 
 ## 用法
 
@@ -93,7 +93,30 @@ makepkg -si
 ```
 
 包里包含三个可执行文件，以及 udev 规则、systemd 用户单元、XDG autostart 入口、桌面入口和图标。
-AppImage 还没有做。
+
+也可以只打一个 AppImage。它自带 GTK4、libadwaita 与 GLib，但**不带 glibc**：AppImage 跑在
+哪个发行版上，取决于它在哪个发行版上构建。
+
+```bash
+./packaging/appimage/build.sh            # 当机构建
+./packaging/appimage/build-portable.sh   # 在 Ubuntu 24.04 容器里构建，要求 docker/podman
+# 产物：target/appimage/BatteryHarbor-0.1.0-x86_64.AppImage
+```
+
+Ubuntu 24.04 里构建的产物需要 glibc ≥ 2.39（Ubuntu 24.04、Fedora 40、Arch 等）；当机构建
+则以本机的 glibc 为准。AppImage 里带了 GTK4、libadwaita、Adwaita 图标主题和 librsvg。
+
+AppImage 没法自己把 udev 规则写进 `/etc`，所以第一次运行时先装规则再重新插拔接收器：
+
+```bash
+sudo ./BatteryHarbor-0.1.0-x86_64.AppImage batteryharbor setup udev
+./BatteryHarbor-0.1.0-x86_64.AppImage                                 # 打开窗口
+./BatteryHarbor-0.1.0-x86_64.AppImage batteryharbor doctor            # CLI 也从同一个文件进入
+./BatteryHarbor-0.1.0-x86_64.AppImage batteryharbord                  # 提醒守护进程
+```
+
+AppImage 不会安装 autostart 入口；需要开机提醒的话，把 `batteryharbord` 那条写进
+`~/.config/autostart/` 的 `.desktop`。
 
 设备表是数据，修改 `data/devices/*.devices` 后重新生成并检查漂移：
 
