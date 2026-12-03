@@ -100,7 +100,7 @@ makepkg -si
 ```bash
 ./packaging/appimage/build.sh            # 当机构建
 ./packaging/appimage/build-portable.sh   # 在 Ubuntu 24.04 容器里构建，要求 docker/podman
-# 产物：target/appimage/BatteryHarbor-0.1.0-x86_64.AppImage
+# 产物：target/appimage/BatteryHarbor-0.1.1-x86_64.AppImage
 ```
 
 Ubuntu 24.04 里构建的产物需要 glibc ≥ 2.39（Ubuntu 24.04、Fedora 40、Arch 等）；当机构建
@@ -109,10 +109,10 @@ Ubuntu 24.04 里构建的产物需要 glibc ≥ 2.39（Ubuntu 24.04、Fedora 40�
 AppImage 没法自己把 udev 规则写进 `/etc`，所以第一次运行时先装规则再重新插拔接收器：
 
 ```bash
-sudo ./BatteryHarbor-0.1.0-x86_64.AppImage batteryharbor setup udev
-./BatteryHarbor-0.1.0-x86_64.AppImage                                 # 打开窗口
-./BatteryHarbor-0.1.0-x86_64.AppImage batteryharbor doctor            # CLI 也从同一个文件进入
-./BatteryHarbor-0.1.0-x86_64.AppImage batteryharbord                  # 提醒守护进程
+sudo ./BatteryHarbor-0.1.1-x86_64.AppImage batteryharbor setup udev
+./BatteryHarbor-0.1.1-x86_64.AppImage                                 # 打开窗口
+./BatteryHarbor-0.1.1-x86_64.AppImage batteryharbor doctor            # CLI 也从同一个文件进入
+./BatteryHarbor-0.1.1-x86_64.AppImage batteryharbord                  # 提醒守护进程
 ```
 
 AppImage 不会安装 autostart 入口；需要开机提醒的话，把 `batteryharbord` 那条写进

@@ -110,7 +110,7 @@ how old a distribution it runs on is decided by the distribution it is built on.
 ```bash
 ./packaging/appimage/build.sh            # build on this host
 ./packaging/appimage/build-portable.sh   # build in an Ubuntu 24.04 container (needs docker/podman)
-# -> target/appimage/BatteryHarbor-0.1.0-x86_64.AppImage
+# -> target/appimage/BatteryHarbor-0.1.1-x86_64.AppImage
 ```
 
 The Ubuntu 24.04 build needs glibc >= 2.39 (Ubuntu 24.04, Fedora 40, Arch, …); a host build
@@ -121,10 +121,10 @@ The AppImage cannot write a udev rule into `/etc` by itself, so install the rule
 replug the receiver:
 
 ```bash
-sudo ./BatteryHarbor-0.1.0-x86_64.AppImage batteryharbor setup udev
-./BatteryHarbor-0.1.0-x86_64.AppImage                                 # the window
-./BatteryHarbor-0.1.0-x86_64.AppImage batteryharbor doctor            # the CLI, same file
-./BatteryHarbor-0.1.0-x86_64.AppImage batteryharbord                  # the reminder daemon
+sudo ./BatteryHarbor-0.1.1-x86_64.AppImage batteryharbor setup udev
+./BatteryHarbor-0.1.1-x86_64.AppImage                                 # the window
+./BatteryHarbor-0.1.1-x86_64.AppImage batteryharbor doctor            # the CLI, same file
+./BatteryHarbor-0.1.1-x86_64.AppImage batteryharbord                  # the reminder daemon
 ```
 
 It installs no autostart entry; for reminders at login, point a `.desktop` file in

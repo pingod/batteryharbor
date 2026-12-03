@@ -42,6 +42,10 @@ appimagetool_sha256="e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee8405
 # 7a3fbc31a9e5075073ff8790f26effbac5f84453 (master, 2026-07-04).
 plugin_url="https://raw.githubusercontent.com/linuxdeploy/linuxdeploy-plugin-gtk/7a3fbc31a9e5075073ff8790f26effbac5f84453/linuxdeploy-plugin-gtk.sh"
 plugin_sha256="b0f4cbc684a0103a9651f0955b635eaea0096b3a66c0f5a2c2aa337960375171"
+# appimagetool fetches its runtime itself when this is missing, which fails on a machine that
+# cannot reach GitHub; hand it a verified copy instead.
+runtime_url="https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64"
+runtime_sha256="617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46"
 
 fetch() { # url destination sha256
   local url="$1" dest="$2" want="$3"
@@ -64,6 +68,7 @@ fetch() { # url destination sha256
 fetch "$linuxdeploy_url" "$tools/linuxdeploy-x86_64.AppImage" "$linuxdeploy_sha256"
 fetch "$appimagetool_url" "$tools/appimagetool-x86_64.AppImage" "$appimagetool_sha256"
 fetch "$plugin_url" "$tools/linuxdeploy-plugin-gtk.sh" "$plugin_sha256"
+fetch "$runtime_url" "$tools/runtime-x86_64" "$runtime_sha256"
 for tool in linuxdeploy-x86_64.AppImage appimagetool-x86_64.AppImage linuxdeploy-plugin-gtk.sh; do
   # The tools may be mounted read-only into a build container; they are already executable
   # there, so only fix the mode when the downloaded copy lost it.
@@ -144,7 +149,8 @@ rm -f "$appimage"
 
 echo "packing $appimage"
 APPIMAGE_EXTRACT_AND_RUN=1 ARCH=x86_64 VERSION="$version" \
-  "$tools/appimagetool-x86_64.AppImage" "$appdir" "$appimage"
+  "$tools/appimagetool-x86_64.AppImage" --runtime-file "$tools/runtime-x86_64" \
+  "$appdir" "$appimage"
 
 echo "checking the packed AppImage"
 APPIMAGE_EXTRACT_AND_RUN=1 "$appimage" batteryharbor --version

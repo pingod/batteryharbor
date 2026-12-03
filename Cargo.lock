@@ -212,7 +212,7 @@ checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 
 [[package]]
 name = "batteryharbor-apple"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "batteryharbor-ble",
  "serde_json",
@@ -220,7 +220,7 @@ dependencies = [
 
 [[package]]
 name = "batteryharbor-ble"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "batteryharbor-core",
  "serde_json",
@@ -229,7 +229,7 @@ dependencies = [
 
 [[package]]
 name = "batteryharbor-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "batteryharbor-apple",
  "batteryharbor-ble",
@@ -246,7 +246,7 @@ dependencies = [
 
 [[package]]
 name = "batteryharbor-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64",
  "ed25519-dalek",
@@ -257,7 +257,7 @@ dependencies = [
 
 [[package]]
 name = "batteryharbor-daemon"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "batteryharbor-ble",
  "batteryharbor-core",
@@ -272,7 +272,7 @@ dependencies = [
 
 [[package]]
 name = "batteryharbor-display"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "batteryharbor-core",
  "libc",
@@ -281,7 +281,7 @@ dependencies = [
 
 [[package]]
 name = "batteryharbor-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "batteryharbor-core",
  "libc",
@@ -292,7 +292,7 @@ dependencies = [
 
 [[package]]
 name = "batteryharbor-gui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "batteryharbor-ble",
  "batteryharbor-core",
@@ -310,7 +310,7 @@ dependencies = [
 
 [[package]]
 name = "batteryharbor-hid"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "batteryharbor-core",
  "libc",
@@ -319,7 +319,7 @@ dependencies = [
 
 [[package]]
 name = "batteryharbor-notify"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "batteryharbor-core",
  "serde_json",
@@ -328,7 +328,7 @@ dependencies = [
 
 [[package]]
 name = "batteryharbor-status"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "batteryharbor-ble",
  "batteryharbor-core",
